@@ -195,8 +195,42 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
 .radio input{accent-color:var(--accent);margin:0}
 .radio small{color:var(--muted);margin-inline-start:auto}
 .btn-block{width:100%;height:48px}
-.receipt{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-control);padding:12px 14px;white-space:pre-wrap;font-size:.875rem;line-height:1.8;max-height:260px;overflow:auto}
-.done-actions{display:grid;gap:8px;margin-top:12px}
+.done-msg{margin-bottom:14px;color:var(--ink-2);font-size:.9375rem}
+.receipt{border-radius:var(--r-panel);overflow:hidden;background:var(--bg);font-size:.9375rem;line-height:1.6}
+.receipt.plain{padding:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.r-head{background:var(--accent);color:var(--on-accent);padding:18px 20px 20px}
+.r-brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:1.0625rem}
+.r-brand i{width:22px;height:22px;border-radius:50%;border:5px solid currentColor;flex:none}
+.r-total{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:16px}
+.r-total span{font-size:.875rem}
+.r-total b{font-size:2rem;font-weight:600;line-height:1.1;white-space:nowrap}
+.r-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:14px 20px 0;color:var(--ink-2);font-size:.875rem}
+.r-meta b{color:var(--ink);font-weight:600}
+.r-items{list-style:none;margin:0;padding:6px 20px}
+.r-items>li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:2px 12px;align-items:start;padding-block:12px;border-bottom:1px solid var(--line)}
+.r-items>li:last-child{border-bottom:0}
+.r-icon{width:40px;height:40px;border-radius:var(--r-control);background:var(--surface);color:var(--accent);display:grid;place-items:center}
+.r-icon svg{width:22px;height:22px}
+.r-name{font-weight:500;line-height:1.45}
+.r-name small{display:block;font-weight:400;font-size:.8125rem;color:var(--ink-2)}
+.r-price{font-weight:600;white-space:nowrap}
+.r-sums{margin:0;padding:0 20px 16px;display:grid;gap:4px}
+.r-sums div{display:flex;justify-content:space-between;color:var(--ink-2)}
+.r-sums dd{margin:0;color:var(--ink)}
+.r-sums .free{color:var(--ok);font-weight:600}
+/* خط القطع بين الفاتورة وبيانات التوصيل */
+.r-cut{position:relative;border-top:2px dashed var(--line);margin-inline:18px}
+.r-cut::before,.r-cut::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--surface)}
+.r-cut::before{inset-inline-start:-29px}
+.r-cut::after{inset-inline-end:-29px}
+.r-ship{margin:0;padding:16px 20px 20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px}
+.r-ship dt{color:var(--ink-2)}
+.r-ship dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.done-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:sticky;bottom:0;margin-top:14px;padding-top:10px;background:var(--surface)}
+.done-actions .btn{padding-inline:8px}
+.btn-wa{grid-column:1/-1;height:52px;gap:10px;background:#1a7a43;color:#fff;font-size:1.0625rem}
+.btn-wa:hover{background:#156638}
+.btn-wa svg{width:22px;height:22px}
 .toast{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);left:50%;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:var(--r-control);display:flex;gap:16px;align-items:center;font-size:.9375rem;max-width:calc(100% - 32px)}
 .toast button{border:0;background:none;color:inherit;text-decoration:underline;cursor:pointer;padding:0}
 
@@ -632,10 +666,10 @@ body.drawer-open .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 16px
   </div>
 
   <div class="d-body" id="doneView" hidden>
-    <p style="margin-bottom:12px" id="doneMsg"></p>
+    <p class="done-msg" id="doneMsg"></p>
     <div class="receipt num" id="receipt"></div>
     <div class="done-actions">
-      <a class="btn btn-primary" id="waLink" href="#" target="_blank" rel="noopener" hidden>إرسال الطلب عبر واتساب</a>
+      <a class="btn btn-wa" id="waLink" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg>إرسال الطلب عبر واتساب</a>
       <button class="btn btn-quiet" id="copy" type="button">نسخ الملخص</button>
       <button class="btn btn-quiet" id="newOrder" type="button">العودة إلى المتجر</button>
     </div>
@@ -856,7 +890,7 @@ function removeItem(id){
   removedBatch.push([id, cart[id]]); delete cart[id];
   toast(removedBatch.length > 1 ? `حُذف من السلة ${countAr(removedBatch.length,"product")}` : "حُذف المنتج من السلة", true);
 }
-function showView(done){ $("cartView").hidden = done; $("doneView").hidden = !done; }
+function showView(done){ $("cartView").hidden = done; $("doneView").hidden = !done; $("cartTitle").textContent = done ? "ملخص الطلب" : "السلة"; }
 
 let lastFocus = null;
 function openCart(open){
@@ -960,40 +994,70 @@ $("orderForm").addEventListener("submit", e=>{
 
   const t = totals();
   const no = orderNumber();
-  const items = Object.entries(cart).map(([id,q])=>{ const p=findItem(id); return `- ${p.n} × ${q}: ${money(p.p*q)}` + (p.items ? "\n" + p.items.map(([i,n])=>`   تشمل: ${PRODUCTS.find(x=>x.id==i).n} × ${n*q}`).join("\n") : ""); });
-  const notes = $("notes").value.trim();
-  const text =
-`طلب جديد من متجر السكري الليبي
-رقم الطلب: ${no}
-
-${items.join("\n")}
-
-المنتجات: ${money(t.sub)}
-التوصيل: ${t.ship ? money(t.ship) : "مجاني"}
-الإجمالي: ${money(t.total)}
-
-الاسم: ${$("name").value.trim()}
-الهاتف: ${phone}
-المدينة: ${$("city").value}
-العنوان: ${$("addr").value.trim()}
-الدفع: ${document.querySelector('input[name="pay"]:checked').value}${notes?`\nملاحظات: ${notes}`:""}`;
-  const order = {no, text, at: Date.now()};
+  const order = {
+    no, at: Date.now(), sub: t.sub, ship: t.ship || 0, total: t.total,
+    items: Object.entries(cart).map(([id,q])=>{ const p=findItem(id);
+      return {n:p.n, i:p.i||"box", q, sum:p.p*q, parts:(p.items||[]).map(([i,k])=>({n:findItem(i).n, q:k*q}))}; }),
+    name: $("name").value.trim(), phone, city: $("city").value, addr: $("addr").value.trim(),
+    eta: zoneOf($("city").value).eta, pay: document.querySelector('input[name="pay"]:checked').value, notes: $("notes").value.trim()
+  };
+  order.text = orderText(order);
   setLastOrder(order);
   cart = {}; save(); $("orderForm").reset(); renderCart();
   showOrder(order);
 });
+const orderDate = at => { const d = new Date(at), p = n => String(n).padStart(2,"0"); return `${d.getFullYear()}/${p(d.getMonth()+1)}/${p(d.getDate())}`; };
+const esc = v => String(v).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+/* رسالة واتساب: النجمتان حول النص تجعلانه عريضًا في واتساب */
+function orderText(o){
+  const line = "────────────";
+  return [
+    "🧾 *طلب جديد | السكري الليبي*",
+    `رقم الطلب: *${o.no}*`,
+    `التاريخ: ${orderDate(o.at)}`,
+    line, "📦 *المنتجات*",
+    ...o.items.map((x,k)=>`\n*${k+1}. ${x.n}*\nالكمية: ${x.q}\nالسعر: ${money(x.sum)}` + (x.parts.length ? "\nتشمل:" + x.parts.map(y=>`\n  • ${y.n} (العدد: ${y.q})`).join("") : "")),
+    line,
+    `المنتجات: ${money(o.sub)}`,
+    `التوصيل: ${o.ship ? money(o.ship) : "مجاني"}`,
+    `💰 *الإجمالي: ${money(o.total)}*`,
+    line, "🚚 *بيانات التوصيل*",
+    `الاسم: ${o.name}`, `الهاتف: ${o.phone}`, `المدينة: ${o.city}`, `العنوان: ${o.addr}`, `الدفع: ${o.pay}`,
+    ...(o.notes ? [`ملاحظات: ${o.notes}`] : [])
+  ].join("\n");
+}
+function receiptHTML(o){
+  const row = (k,v) => `<dt>${k}</dt><dd>${v}</dd>`;
+  return `<div class="r-head">
+      <div class="r-brand"><i aria-hidden="true"></i>السكري الليبي</div>
+      <div class="r-total"><span>الإجمالي</span><b>${money(o.total)}</b></div>
+    </div>
+    <div class="r-meta"><span>رقم الطلب <b><bdi dir="ltr">${esc(o.no)}</bdi></b></span><span>${orderDate(o.at)}</span></div>
+    <ul class="r-items">${o.items.map(x=>`<li>
+      <span class="r-icon">${ICONS[x.i]||ICONS.box}</span>
+      <span class="r-name">${esc(x.n)}<small>الكمية: ${esc(x.q)}</small>${x.parts.map(y=>`<small>تشمل: ${esc(y.n)} (العدد: ${esc(y.q)})</small>`).join("")}</span>
+      <span class="r-price">${money(x.sum)}</span></li>`).join("")}</ul>
+    <dl class="r-sums"><div><dt>المنتجات</dt><dd>${money(o.sub)}</dd></div>
+      <div><dt>التوصيل</dt><dd class="${o.ship?"":"free"}">${o.ship ? money(o.ship) : "مجاني"}</dd></div></dl>
+    <div class="r-cut" aria-hidden="true"></div>
+    <dl class="r-ship">${row("الاسم",esc(o.name))}${row("الهاتف",`<bdi dir="ltr">${esc(o.phone)}</bdi>`)}${row("العنوان",`${esc(o.city)}، ${esc(o.addr)}`)}${row("الدفع",esc(o.pay))}${row("مدة الوصول",esc(o.eta))}${o.notes?row("ملاحظات",esc(o.notes)):""}</dl>`;
+}
+let currentOrder = null;
 function showOrder(order){
   if (!order) return;
-  $("receipt").textContent = order.text;
+  currentOrder = order;
+  const full = Array.isArray(order.items); // الطلبات المحفوظة قبل هذا التصميم نص فقط
+  $("receipt").classList.toggle("plain", !full);
+  if (full) $("receipt").innerHTML = receiptHTML(order); else $("receipt").textContent = order.text;
   $("doneMsg").textContent = STORE_WHATSAPP
-    ? "خطوة أخيرة: لم يصل طلبك إلى المتجر بعد. اضغط «إرسال الطلب عبر واتساب» لإتمامه، وسنتصل بك لتأكيد موعد التوصيل."
+    ? "بقيت خطوة واحدة: لم يصل طلبك إلى المتجر بعد، أرسله عبر واتساب لإتمامه."
     : "خطوة أخيرة: لم يصل طلبك إلى المتجر بعد. انسخ الملخص وأرسله إلى المتجر لإتمام الطلب.";
   if (STORE_WHATSAPP){ $("waLink").href = `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(order.text)}`; $("waLink").hidden = false; }
   clearTimeout(toastTimer); $("toast").hidden = true;
-  showView(true); $(STORE_WHATSAPP ? "waLink" : "copy").focus();
+  showView(true); $("doneView").scrollTop = 0; $(STORE_WHATSAPP ? "waLink" : "copy").focus({preventScroll:true});
 }
 $("copy").addEventListener("click", ()=>{
-  navigator.clipboard.writeText($("receipt").textContent).then(()=>toast("نُسخ ملخص الطلب")).catch(()=>{
+  navigator.clipboard.writeText(currentOrder.text).then(()=>toast("نُسخ ملخص الطلب")).catch(()=>{
     const r=document.createRange(); r.selectNodeContents($("receipt")); const s=getSelection(); s.removeAllRanges(); s.addRange(r);
     toast("حُدِّد الملخص، انسخه من قائمة النسخ");
   });
