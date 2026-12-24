@@ -787,7 +787,7 @@ body.drawer-open .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 16px
       <div class="field"><label for="name">الاسم</label>
         <input id="name" name="name" autocomplete="name" required aria-describedby="name-err"><span class="err" id="name-err" aria-live="polite"></span></div>
       <div class="field"><label for="phone">رقم الهاتف</label>
-        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" spellcheck="false" placeholder="091 234 5678…" required aria-describedby="phone-err"><span class="err" id="phone-err" aria-live="polite"></span></div>
+        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" spellcheck="false" placeholder="091 234 5678…" required aria-describedby="phone-hint phone-err"><span class="hint" id="phone-hint"></span><span class="err" id="phone-err" aria-live="polite"></span></div>
       <div class="field"><label for="city">المدينة</label>
         <select id="city" name="city" required aria-describedby="city-err"><!--pre:city--><option value="">اختر المدينة</option><optgroup label="طرابلس الكبرى"><option>طرابلس</option><option>تاجوراء</option><option>جنزور</option><option>قصر بن غشير</option></optgroup><optgroup label="المدن الساحلية"><option>بنغازي</option><option>مصراتة</option><option>الزاوية</option><option>زليتن</option><option>الخمس</option><option>صبراتة</option><option>زوارة</option><option>سرت</option><option>أجدابيا</option></optgroup><optgroup label="الجبل الأخضر والشرق"><option>البيضاء</option><option>المرج</option><option>درنة</option><option>طبرق</option></optgroup><optgroup label="الجبل الغربي والجنوب"><option>غريان</option><option>يفرن</option><option>نالوت</option><option>بني وليد</option><option>سبها</option><option>أوباري</option><option>مرزق</option><option>غات</option><option>الكفرة</option></optgroup><optgroup label="مدن أخرى"><option>ترهونة</option><option>الزنتان</option><option>غدامس</option><option>العزيزية</option><option>صرمان</option><option>مسلاتة</option><option>هون</option><option>ودان</option><option>شحات</option><option>القبة</option></optgroup><option value="other">مدينة غير مذكورة، سأكتبها</option><!--/pre:city--></select><span class="err" id="city-err" aria-live="polite"></span></div>
       <div class="field" id="otherField" hidden><label for="cityOther">اكتب اسم مدينتك أو منطقتك</label>
@@ -838,6 +838,7 @@ body.drawer-open .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 16px
 /* ===== إعدادات المتجر: عدّلها هنا ===== */
 const STORE_WHATSAPP = "218923172186"; // رقم واتساب المتجر بصيغة دولية بلا + ولا أصفار في أوله
 const STORE_PHONE = "218923172186";    // رقم الاتصال الهاتفي بالصيغة نفسها. اتركه "" إن لم ترد استقبال المكالمات
+const PHONE_STARTS = ["091","092","093","094"]; // بدايات أرقام الزبائن المقبولة في نموذج الطلب، ولا يُقبل غيرها
 const MAX_QTY = 10;                    // الحد الأقصى للقطع من المنتج الواحد في الطلب
 const FREE_FROM = 300;                 // توصيل مجاني ابتداءً من هذا المبلغ
 const STOP_SELLING_MONTHS = 3;         // يتوقف بيع المنتج تلقائيًا حين يبقى على انتهاء صلاحيته هذا العدد من الأشهر
@@ -1274,9 +1275,14 @@ function fillForm(f){
   document.querySelectorAll('input[name="pay"]').forEach(r=>{ if (r.value === f.pay) r.checked = true; });
 }
 function syncCity(){ $("otherField").hidden = $("city").value !== OTHER_CITY; }
-function setErr(id, msg){ $(id).setAttribute("aria-invalid", msg?"true":"false"); $(id+"-err").textContent = msg; return !msg; }
+function setErr(id, msg){
+  $(id).setAttribute("aria-invalid", msg?"true":"false"); $(id+"-err").textContent = msg;
+  if ($(id+"-hint")) $(id+"-hint").hidden = !!msg; // الخطأ يحل محل التلميح
+  return !msg;
+}
 ["input","change"].forEach(type => $("orderForm").addEventListener(type, e=>{
-  if (e.target.getAttribute("aria-invalid")==="true") setErr(e.target.id, "");
+  if (e.target.id === "phone") checkPhone(type === "change");
+  else if (e.target.getAttribute("aria-invalid")==="true") setErr(e.target.id, "");
   if (e.target.id === "city"){ syncCity(); renderCart(); }
   write("sessionStorage", FORM_KEY, readForm());
 }));
@@ -1284,13 +1290,21 @@ function setErr(id, msg){ $(id).setAttribute("aria-invalid", msg?"true":"false")
    ورموز الاتجاه الخفية التي تلتصق بالرقم عند نسخه، ثم نحذف رمز الدولة. */
 function normPhone(v){
   const d = v.replace(/[٠-٩]/g, c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/[۰-۹]/g, c=>"۰۱۲۳۴۵۶۷۸۹".indexOf(c)).replace(/\D/g,"");
-  return d.replace(/^(00)?2180?(?=\d{8,9}$)/, "0").replace(/^(?=9\d{8}$)/, "0");
+  return d.replace(/^(00)?2180?(?=9)/, "0").replace(/^(?=9)/, "0");
 }
+const PHONE_RULE = `يبدأ بـ${PHONE_STARTS.join(" أو ")}`;
 function phoneError(d){
-  if (/^09[1-5]\d{7}$/.test(d) || /^0[2-8]\d{7,8}$/.test(d)) return "";
+  const known = PHONE_STARTS.some(s=>d.startsWith(s));
+  if (known && d.length === 10) return "";
   if (!d) return "اكتب رقم هاتفك لنتصل بك ونؤكد الطلب.";
-  if (/^09[1-5]/.test(d)) return `الرقم ${d.length<10 ? "ناقص" : "زائد"}: فيه ${countAr(d.length,"digit")}، والمطلوب 10 أرقام.`;
-  return "اكتب رقم هاتف ليبيًا مثل 0912345678، أو رقمًا أرضيًا مثل 0213601234.";
+  if (known) return `الرقم ${d.length<10 ? "ناقص" : "زائد"}: فيه ${countAr(d.length,"digit")}، والمطلوب 10 أرقام.`;
+  return `اكتب رقمًا ${PHONE_RULE}.`;
+}
+/* أثناء الكتابة ننبّه حين لا يمكن أن يكتمل الرقم رقمًا مقبولًا، وبعد مغادرة الخانة ننبّه إلى كل خطأ */
+function checkPhone(left){
+  const d = normPhone($("phone").value);
+  const mayFit = [...PHONE_STARTS,"2180","002180"].some(s=>s.startsWith(d)) || (d.length <= 10 && PHONE_STARTS.some(s=>d.startsWith(s)));
+  setErr("phone", $("phone").value.trim() && (left || !mayFit) ? phoneError(d) : "");
 }
 $("orderForm").addEventListener("submit", e=>{
   e.preventDefault();
@@ -1443,6 +1457,7 @@ function renderStatic(){
     </article>`;}).join("");
   $("waFloat").href = $("tabWa").href = waUrl("السلام عليكم، عندي استفسار عن منتجات متجر السكري الليبي");
   $("waFloat").hidden = false;
+  $("phone-hint").textContent = PHONE_RULE;
   $("footWa").innerHTML = `<a href="https://wa.me/${STORE_WHATSAPP}" target="_blank" rel="noopener">واتساب: ${phoneText(STORE_WHATSAPP)}</a>`;
   $("footCall").hidden = $("noWa").hidden = !STORE_PHONE;
   if (STORE_PHONE){
