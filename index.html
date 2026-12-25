@@ -1338,6 +1338,7 @@ function near(a, b){
 /* ===== قراءة ملف المتجر products.txt =====
    كل سطر فيه «خانة: قيمة». والخطأ في سطر لا يوقف المتجر ولا بقية المنتجات: ما فيه خطأ يبقى على حاله
    في آخر نسخة سليمة (base)، ويُسجَّل رقم السطر وطريقة إصلاحه في errors. وnotes ما يُعمل به ويحسن أن يُراجع.
+   والسطر الذي لا يمس السعر ولا السلامة (MINOR) يُهمل وحده، فلا يعود المنتج إلى سعر قديم لخطأ في اسم صورته.
    يعرضها كلها رابط المتجر مع ‎#check. */
 const tidy = t => t.replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g,"").replace(/\s+/g," ").trim();
 const packed = text => text.split("\n").map(tidy).filter(t => t && t[0] !== "#").join("\n"); // الملف بلا شرحه
@@ -1353,7 +1354,7 @@ const asMonth = v => {
   const [a, b] = latinDigits(v).split(/\D+/).map(Number), [y, m] = a > 12 ? [a, b] : [b, a];
   return y > 2019 && y < 2100 && m > 0 && m < 13 ? [y, m] : oops(`«${v}» ليس تاريخًا. اكتب السنة ثم الشهر، مثل 2027/09`);
 };
-const asChoice = map => v => { const k = Object.keys(map).find(k => fieldKey(k) === fieldKey(v)); return k ? map[k] : oops(`«${v}» غير معروف. اختر من: ${Object.keys(map).join("، ")}`); };
+const asChoice = (map, also = {}) => v => { const all = {...map, ...also}, k = Object.keys(all).find(k => fieldKey(k) === fieldKey(v)); return k ? all[k] : oops(`«${v}» غير معروف. اختر من: ${Object.keys(map).join("، ")}`); };
 const asPhone = v => { const t = latinDigits(v).replace(/[^\d]/g,"").replace(/^00/,""); return /^218\d{8,9}$/.test(t) ? t : oops(`«${v}» ليس رقمًا دوليًا. اكتبه مثل 218912345678`); };
 const asPhoto = v => /^[\w-]+\.(jpe?g|png|webp|avif)$/i.test(v) ? v : oops(`«${v}» ليس اسم صورة. اكتبه بحروف أو أرقام إنجليزية، مثل 2.webp`);
 const asUrl = v => /^https:\/\/[^\s"]+$/.test(v) ? v.replace(/\/*$/,"/") : oops(`«${v}» ليس رابطًا. اكتبه كاملًا، وأوله https://`);
@@ -1362,17 +1363,18 @@ const SPEC = {
   "المتجر": {"واتساب":["wa",asPhone,1], "الاتصال":["tel",asPhone], "التوصيل المجاني من":["free",asNumber,1], "التوقف قبل انتهاء الصلاحية":["stop",asNumber,1], "رابط المتجر":["url",asUrl]},
   "منطقة": {"الرسوم":["fee",asFee], "المدة":["eta",asText,1], "المدن":["cities",asList,1]},
   "منتج": {"الاسم":["n",asText,1], "السعر":["p",asNumber,1], "القسم":["c",asChoice(Object.fromEntries(CATS.slice(1).map(c=>[c.n,c.id]))),1], "الوصف":["s",asText],
-    "الصلاحية":["exp",asMonth], "متوفر":["on",asChoice({"نعم":true,"لا":false,"نفد":false})], "الصورة":["img",asPhoto], "السعر السابق":["o",asNumber], "المقاسات":["of",asList], "سؤال المقاس":["ask",asText],
+    "الصلاحية":["exp",asMonth], "متوفر":["on",asChoice({"نعم":true,"لا":false,"نفد":false}, {"متوفر":true,"موجود":true,"غير متوفر":false,"نفذ":false,"انتهى":false,"كلا":false})], "الصورة":["img",asPhoto], "السعر السابق":["o",asNumber], "المقاسات":["of",asList], "سؤال المقاس":["ask",asText],
     "يلزم معه":["with",v=>asList(v).map(asId)], "الدليل":["guide",asChoice({"القياس":"test","الهبوط":"hypo","القدم":"foot"})], "التنبيه":["fit",asChoice({"الشرائط":"strips","الحساس":"sensor"})],
     "كلمات البحث":["k",asText], "الشارة":["st",asText], "الترتيب":["pop",asNumber], "التوقف قبل انتهاء الصلاحية":["stop",asFee]},
   "باقة": {"الاسم":["n",asText,1], "السعر":["p",asNumber,1], "تشمل":["items",asParts,1], "الوصف":["d",asText], "بارزة":["top",asChoice({"نعم":1,"لا":0})]}
 };
 const SPEC_KEYS = Object.fromEntries(Object.entries(SPEC).map(([kind, f]) => [kind, Object.fromEntries(Object.entries(f).map(([n, x]) => [fieldKey(n), x]))]));
+const MINOR = ["img","pop","guide","with","o","top","on"];
 const tellError = e => e.line ? `السطر ${e.line}، ${e.who}: ${e.msg}` : e.msg;
 function readCatalog(text, base){
   const errors = [], notes = [], recs = [{kind:"المتجر", v:{}, facts:[]}];
   const nameOf = r => r.kind === "المتجر" ? "إعدادات المتجر" : r.kind === "منطقة" ? `منطقة «${r.id}»` : `${r.kind === "منتج" ? "المنتج" : "الباقة"} ${r.id}`;
-  const say = (r, line, msg) => { r.bad = true; errors.push({line, who:nameOf(r), msg}); };
+  const say = (r, line, msg, minor) => { if (!minor) r.bad = true; errors.push({line, who:nameOf(r), msg, minor}); };
   const note = (r, msg) => notes.push({line:r.line, who:nameOf(r), msg});
   if (text.includes("\uFFFD")){ say(recs[0], 1, "الملف محفوظ بترميز لا يقرؤه المتصفح. احفظه من جديد بترميز UTF-8"); text = ""; }
   text.split("\n").forEach((raw, i) => {
@@ -1396,11 +1398,12 @@ function readCatalog(text, base){
     const field = SPEC_KEYS[now.kind][key];
     if (!field){
       const like = Object.keys(SPEC[now.kind]).find(n => near(norm(n), norm(name)));
-      return say(now, line, `«${name}» ليست خانة معروفة${like ? `. هل تقصد «${like}»؟` : ""}`);
+      return say(now, line, `«${name}» ليست خانة معروفة${like ? `. هل تقصد «${like}»؟` : SPEC[now.kind]["الاسم"] ? `. فإن كانت من تفاصيله فاكتب قبلها شرطة: - ${name}` : ""}`);
     }
     if (!value) return;
     if (field[0] in now.v) return say(now, line, `خانة «${name}» مكررة`);
-    try { now.v[field[0]] = field[1](value); } catch(e){ say(now, line, `${name}: ${e.message}`); }
+    const k = field[0], stops = k === "on"; // لا يكتب «متوفر» إلا ليوقف البيع، فما لم نفهمه يوقفه
+    try { now.v[k] = field[1](value); } catch(e){ if (stops) now.v.on = false; say(now, line, `${name}: ${e.message}${stops ? ". وبيعه متوقف إلى أن تصلحه" : ""}`, MINOR.includes(k)); }
   });
   for (const r of recs) if (!r.bad) for (const [n, [k,,must]] of Object.entries(SPEC[r.kind])) if (must && !(k in r.v)) say(r, r.line || 1, `ينقصه سطر «${n}»`);
   const of = kind => recs.filter(r => r.kind === kind), old = (list, id) => base && base[list].find(x => x.id === id);
@@ -1414,7 +1417,7 @@ function readCatalog(text, base){
   let products = merge("products", of("منتج").map(r => {
     const {of:list, ask, on, ...v} = r.v;
     const was = old("products", r.id);
-    if (v.o && v.o <= v.p) say(r, r.line, "«السعر السابق» يجب أن يكون أعلى من السعر");
+    if (v.o && v.o <= v.p){ delete v.o; say(r, r.line, "«السعر السابق» يجب أن يكون أعلى من السعر", 1); }
     if (!r.bad && !v.exp && (v.c === "food" || v.c === "hypo")) say(r, r.line, "ينقصه سطر «الصلاحية»، ولا يُباع غذاء ولا أقراص جلوكوز بلا تاريخ");
     if (!r.bad && was && (v.p > was.p*2 || v.p < was.p/2)) note(r, `سعره ${v.p}، وكان ${was.p}. تأكد أنه ليس خطأ في الكتابة`);
     return !r.bad && {id:r.id, i:ICON_OF[r.id] || CAT_ICON[v.c], s:"", pop:1, ...v, off:on === false, ...(list ? {sizes:{label:ask || "المقاس", of:list}} : {}), facts:r.facts};
@@ -2269,7 +2272,8 @@ async function showCheck(){
   el.innerHTML = `<h2 id="checkTitle" tabindex="-1">فحص ملف المتجر</h2>
     <p>في المتجر الآن ${countAr(PRODUCTS.length,"product")} و${countAr(BUNDLES.length,"bundle")}. هذه الصفحة لك، ولا يصل إليها الزبون من المتجر.</p>
     ${unread ? list("المتجر يعمل بآخر نسخة سليمة، لكنه لم يجد شيئًا في products.txt:", ["قد يكون الملف فارغًا، أو تغيّر اسمه أو مكانه، أو انقطع عنك الإنترنت الآن"]) :
-      list("أصلح ما يلي في products.txt. وإلى أن تصلحه يبقى ما فيه على حاله السابقة، ولا تظهر باقة فيها منتج محذوف:", errors.map(tellError)) || `<p class="stock">لا أخطاء في الملف.</p>`}
+      list("أصلح ما يلي في products.txt. وإلى أن تصلحه يعمل المتجر في موضعه بآخر نسخة بُنيت، ولو كان سعرها قديمًا، ولا تظهر باقة فيها منتج محذوف:", errors.filter(e=>!e.minor).map(tellError)) +
+      list("وأصلح هذه أيضًا، فقد أُهمل كل سطر منها وحده:", errors.filter(e=>e.minor).map(tellError)) || `<p class="stock">لا أخطاء في الملف.</p>`}
     <div id="checkNotes"></div>
     <div class="table-wrap"><table><thead><tr><th scope="col">المنتج</th><th scope="col">السعر</th><th scope="col">حاله</th></tr></thead>
     <tbody>${[...PRODUCTS, ...BUNDLES].map(x=>`<tr><td class="num">${x.id}. ${esc(x.n)}${lacks(x) ? `<div class="hint">ينقصه: ${esc(lacks(x))}</div>` : ""}</td><td class="num">${money(x.p)}</td><td>${esc(state(x))}</td></tr>`).join("")}</tbody></table></div>`;
