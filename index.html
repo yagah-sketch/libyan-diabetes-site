@@ -4,18 +4,27 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>السكري الليبي</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<title>السكري الليبي | متجر مستلزمات مرضى السكري في ليبيا</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%231a5fb4' stroke-width='6'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="السكري الليبي">
 <meta property="og:title" content="السكري الليبي: مستلزمات مرضى السكري في ليبيا">
 <meta property="og:description" content="أجهزة قياس وشرائط وإبر أقلام الحقن وحقائب تبريد وإكسسوارات الحساسات، بالدينار الليبي مع الدفع عند الاستلام والتوصيل إلى كل المدن.">
 <meta property="og:locale" content="ar_LY">
-<meta name="twitter:card" content="summary">
+<!--pre:preview-->
+<link rel="canonical" href="https://yagah-sketch.github.io/libyan-diabetes-site/">
+<meta property="og:url" content="https://yagah-sketch.github.io/libyan-diabetes-site/">
+<meta property="og:image" content="https://yagah-sketch.github.io/libyan-diabetes-site/assets/share/store.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="السكري الليبي: متجر مستلزمات مرضى السكري في ليبيا">
+<meta name="twitter:card" content="summary_large_image">
+<!--/pre:preview-->
 <meta name="description" content="السكري الليبي: متجر إلكتروني لمستلزمات مرضى السكري في ليبيا. أجهزة قياس وشرائط وإبر أقلام الحقن وحقائب تبريد وإكسسوارات الحساسات، بالدينار الليبي مع الدفع عند الاستلام.">
 <meta name="theme-color" content="#f4f6f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12161c" media="(prefers-color-scheme: dark)">
+<!-- يُطلب ملف المنتجات والصفحة لم تكتمل بعد، فلا يرى الزبون السعر القديم ثم الجديد -->
+<script>window.fetch && (window.catalogFile = fetch("products.txt", {cache:"no-cache"})["catch"](function(){ return {}; }));</script>
 <link rel="preload" href="assets/fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plex-arabic-600.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -208,6 +217,11 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:.875rem;col
 .d-bar{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:16px;margin:14px -4px 0;padding:10px 4px 0;background:var(--surface);border-top:1px solid var(--line)}
 .d-bar .add{flex:0 1 220px;min-height:48px}
 .d-bar .price{display:block}
+/* الصورة الحقيقية: كاملة بلا قص، على أرضية بيضاء في الوضعين */
+.photo{display:block;width:100%;height:100%;object-fit:contain;background:#fff}
+.l-ill .photo{width:56px;height:56px;padding:3px;border-radius:inherit}
+.i-ill .photo{width:auto;max-width:100%;height:240px;border-radius:var(--r-control)}
+.i-ill.multi .photo,.b-ills .photo{width:30%;max-width:112px;height:auto;aspect-ratio:1;margin-inline:3px;padding:4px;border-radius:var(--r-control)}
 /* صفحة المنتج */
 #itemView{line-height:1.7}
 #itemView>*{margin-block:0 14px}
@@ -222,8 +236,9 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:.875rem;col
 .i-facts{display:grid;gap:2px;font-size:.9375rem}
 .i-facts dt{color:var(--ink-2)}
 .i-facts dd{margin:0 0 8px;font-weight:500}
-.i-links{display:flex;flex-wrap:wrap;gap:4px 20px}
-.i-links a{min-height:32px}
+.i-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px}
+.i-links a,.i-links button{min-height:32px}
+.link,.i-links button{border:0;background:none;padding:0;color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .in-cart{padding:0 10px;border-radius:999px;background:#1a7a43;color:#fff;font-size:.8125rem;font-weight:600;line-height:1.9;white-space:nowrap}
 .line b{font-weight:500;min-width:0}
 .qty{display:flex;align-items:center;gap:4px}
@@ -257,6 +272,8 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
 .line-info{grid-column:1/-1;display:grid;font-size:.875rem;color:var(--ink-2);line-height:1.6}
 .noscript{background:var(--sunk);border-radius:var(--r-card);padding:14px 16px;margin-block:16px;color:var(--ink)}
 .radio input{accent-color:var(--accent);margin:0}
+.radio input[type="checkbox"]{flex:none;width:20px;height:20px}
+.keep{display:grid;gap:4px}
 .radio small{color:var(--muted);margin-inline-start:auto}
 .btn-block{width:100%;min-height:48px}
 .done-msg{margin-bottom:14px;color:var(--ink-2);font-size:.9375rem}
@@ -311,7 +328,7 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
 .stock{font-size:.8125rem;color:var(--ok)}
 /* منتج أو باقة توقف بيعها */
 .stock-off{align-self:flex-start;font-size:.875rem;font-weight:500;color:var(--err)}
-.off .thumb svg,.off .b-ills svg{opacity:.45}
+.off .thumb svg,.off .b-ills svg,.off .photo{opacity:.45}
 .off .price{color:var(--muted)}
 .add.add-off{background:transparent;color:var(--accent)}
 .add.add-off:hover{background:var(--sunk);filter:none}
@@ -446,6 +463,8 @@ body.drawer-open:has(#doneView:not([hidden])) .toast{bottom:auto;top:calc(env(sa
 .product .thumb.multi svg{width:38%;margin-inline:-5px}
 .product .thumb{max-width:none;margin:0 -14px 4px;border-radius:0;aspect-ratio:4/3}
 .product .thumb svg{width:78%;height:auto}
+.product .thumb .photo{position:absolute;inset:0;padding:8px}
+.product .thumb.multi .photo{position:static;width:30%;height:auto;aspect-ratio:1;margin-inline:2px;padding:4px;border-radius:var(--r-control)}
 .c-test{background:var(--tint-test)}.c-needles{background:var(--tint-needles)}.c-hypo{background:var(--tint-hypo)}.c-acc{background:var(--tint-acc)}.c-care{background:var(--tint-care)}.c-food{background:var(--tint-food)}.c-all{background:var(--tint-all)}
 .price{color:var(--accent)}
 .price s{color:var(--muted)}
@@ -469,9 +488,22 @@ body.drawer-open:has(#doneView:not([hidden])) .toast{bottom:auto;top:calc(env(sa
 .wa{background:#1fa855;width:60px;height:60px;border:3px solid #fff}
 .wa svg{width:32px;height:32px}
 .tabbar{display:none}
+/* طلب المرة السابقة، لمن اختار أن نتذكره */
+.again{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin-bottom:16px;padding-block:8px;padding-inline:14px 8px;border-radius:var(--r-card);background:var(--tint-test)}
+#lines .again{padding:14px 16px;gap:12px}
+.again p{color:var(--ink-2);font-size:.9375rem}
+.again .btn{padding-inline:14px}
+/* فحص ملف المتجر، لصاحبه */
+.check{padding-block:24px;display:grid;gap:14px}
+.check h2:focus{outline:0}
+.check ul{margin:0;padding-inline-start:20px;display:grid;gap:6px}
+.check td{vertical-align:top}
+.check td:first-child{white-space:normal}
 /* طلب لم يؤكد الزبون إرساله: سطر داخل الترويسة اللاصقة، فيبقى ظاهرًا أينما كان في الصفحة */
 .pending{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 8px;width:100%;min-height:44px;padding:8px 16px;border:0;background:#ffc83d;color:#2b1d00;font-size:.9375rem;line-height:1.6;cursor:pointer}
 .pending u{font-weight:600;text-underline-offset:4px}
+p.pending:not([hidden]){display:block;margin:0;text-align:center;cursor:auto}
+.pending a{color:inherit;font-weight:600}
 .pending:focus-visible{outline-color:#2b1d00;outline-offset:-4px}
 @media (max-width:900px) and (min-width:561px){.trust{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:820px){.bundle.feature{display:flex;gap:14px}.feature>:not(.b-ills){margin:0 20px}.feature .b-ills{padding:16px}.feature .p-foot{margin-bottom:20px}}
@@ -551,6 +583,7 @@ body.drawer-open:has(#doneView:not([hidden])) .toast{bottom:auto;top:calc(env(sa
     </button>
   </div>
   <button class="pending" id="pending" type="button" hidden><span id="pendingMsg"></span> <u id="pendingAct"></u></button>
+  <p class="pending" id="broken" hidden><!--pre:broken-->السلة متوقفة الآن. اطلب ما تريده <a href="https://wa.me/218923172186" target="_blank" rel="noopener">عبر واتساب</a> أو <a href="tel:+218923172186">بالاتصال</a>.<!--/pre:broken--></p>
 </header>
 
 <main id="main">
@@ -585,6 +618,7 @@ body.drawer-open:has(#doneView:not([hidden])) .toast{bottom:auto;top:calc(env(sa
 </section>
 
 <div class="wrap page">
+  <div id="again"></div>
   <noscript><p class="noscript"><!--pre:noJs-->السلة تحتاج تفعيل JavaScript في المتصفح. ويمكنك الطلب مباشرة عبر واتساب: <a href="https://wa.me/218923172186"><bdi dir="ltr">+218 92 317 2186</bdi></a>، أو بالاتصال: <a href="tel:+218923172186"><bdi dir="ltr">+218 92 317 2186</bdi></a><!--/pre:noJs--></p></noscript>
   <section id="products" aria-labelledby="productsTitle">
     <div class="filters-row">
@@ -882,7 +916,10 @@ body.drawer-open:has(#doneView:not([hidden])) .toast{bottom:auto;top:calc(env(sa
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>نتصل بك لتأكيد الطلب وموعد التوصيل قبل الشحن</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>تاريخ الصلاحية مكتوب على كل منتج له تاريخ انتهاء</li>
       </ul>
-      <p class="hint">تُحفظ سلتك وبياناتك في متصفحك وحده إلى أن تؤكد إرسال الطلب، ولا تصلنا إلا برسالتك.</p>
+      <div class="keep"><label class="radio"><input type="checkbox" id="keep" name="keep" aria-describedby="keep-hint">تذكّر بياناتي وطلبي للمرة القادمة</label>
+        <span class="hint" id="keep-hint">في هذا الجهاز وحده. لا تخترها إن كان غيرك يستعمله.</span>
+        <p class="hint" id="keptNote" hidden>بياناتك وطلبك السابق محفوظة في هذا الجهاز. <button class="link" type="button" data-forget>امحُها</button></p></div>
+      <p class="hint">تُحفظ سلتك وبياناتك في متصفحك وحده إلى أن تؤكد إرسال الطلب، أو بعده إن اخترت أن نتذكرها. ولا تصلنا إلا برسالتك.</p>
     </form>
     <div class="d-bar" id="submitBar"><button class="btn btn-primary btn-block num" id="submit" type="submit" form="orderForm">مراجعة الطلب</button></div>
   </div>
@@ -909,27 +946,272 @@ body.drawer-open:has(#doneView:not([hidden])) .toast{bottom:auto;top:calc(env(sa
 
 <!-- بيانات منظمة لمحركات البحث (Schema.org): يولّدها الأمر npm run build من قائمة المنتجات، فلا تعدّلها يدويًا -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"OnlineStore","name":"السكري الليبي","description":"متجر إلكتروني لمستلزمات مرضى السكري في ليبيا","areaServed":{"@type":"Country","name":"Libya"},"currenciesAccepted":"LYD","paymentAccepted":"Cash, Bank transfer","inLanguage":"ar","contactPoint":{"@type":"ContactPoint","telephone":"+218923172186","contactType":"customer service","availableLanguage":"ar"}},{"@type":"ItemList","name":"منتجات السكري الليبي","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Product","name":"جهاز قياس سكر الدم بالبلوتوث","description":"نطاق القياس 20–600 mg/dL، يحفظ 500 قراءة ويرسلها إلى الهاتف","category":"القياس","offers":{"@type":"Offer","price":180,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}},{"@type":"ListItem","position":2,"item":{"@type":"Product","name":"شرائط قياس السكر، 50 شريطًا","description":"متوافقة مع جهاز البلوتوث، تكفيها قطرة دم صغيرة","category":"القياس","offers":{"@type":"Offer","price":95,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}},{"@type":"ListItem","position":3,"item":{"@type":"Product","name":"قلم وخز مع 100 إبرة","description":"خمسة مستويات لعمق الوخز، إبر رفيعة مقاس 30G","category":"القياس","offers":{"@type":"Offer","price":45,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}},{"@type":"ListItem","position":4,"item":{"@type":"Product","name":"إبر أقلام الحقن 4 مم، 100 إبرة","description":"مقاس 32G، تركَّب على أغلب أقلام الحقن","category":"الإبر والتبريد","offers":{"@type":"Offer","price":75,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}},{"@type":"ListItem","position":5,"item":{"@type":"Product","name":"حقيبة تبريد بالماء لأقلام الحقن","description":"تُنقع في الماء فتخفف الحر عن القلم الذي تستعمله، تتسع لقلمين. لا تبرّد كالثلاجة","category":"الإبر والتبريد","offers":{"@type":"Offer","price":140,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}},{"@type":"ListItem","position":6,"item":{"@type":"Product","name":"علبة تبريد كهربائية لأقلام الحقن","description":"تبريد من 2 إلى 8 درجات، بطارية تعمل 12 ساعة، شحن USB-C","category":"الإبر والتبريد","offers":{"@type":"Offer","price":450,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}},{"@type":"ListItem","position":7,"item":{"@type":"Product","name":"حاوية الإبر المستعملة، 1 لتر","description":"بلاستيك لا تخترقه الإبر، غطاء يُقفل نهائيًا","category":"الإبر والتبريد","offers":{"@type":"Offer","price":30,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}},{"@type":"ListItem","position":8,"item":{"@type":"Product","name":"لاصقات تثبيت حساس السكر، 20 قطعة","description":"تتحمل الماء والعرق، لطيفة على الجلد","category":"الإكسسوارات","offers":{"@type":"Offer","price":65,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}},{"@type":"ListItem","position":9,"item":{"@type":"Product","name":"غطاء حماية صلب للحساس","description":"يحمي الحساس من الصدمات، يُستعمل أكثر من مرة","category":"الإكسسوارات","offers":{"@type":"Offer","price":45,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}},{"@type":"ListItem","position":10,"item":{"@type":"Product","name":"سوار تعريف طبي: مريض سكري","description":"ستانلس ستيل، نقش بالعربية والإنجليزية، مقاس قابل للتعديل","category":"الإكسسوارات","offers":{"@type":"Offer","price":85,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}},{"@type":"ListItem","position":11,"item":{"@type":"Product","name":"حقيبة لأدوات القياس","description":"جيوب للجهاز والشرائط وقلم الوخز، سحّاب لا ينفذ منه الماء","category":"الإكسسوارات","offers":{"@type":"Offer","price":70,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}},{"@type":"ListItem","position":12,"item":{"@type":"Product","name":"جوارب لمرضى السكري، 3 أزواج","description":"بلا خياطة عند الأصابع، حافة لينة لا تضغط على الساق","category":"العناية بالقدم","offers":{"@type":"Offer","price":60,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}},{"@type":"ListItem","position":13,"item":{"@type":"Product","name":"كريم القدم باليوريا 10%، 100 مل","description":"للكعب الجاف والمتشقق","category":"العناية بالقدم","offers":{"@type":"Offer","price":45,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}},{"@type":"ListItem","position":14,"item":{"@type":"Product","name":"أقراص جلوكوز، 10 أقراص","description":"4 غرامات في القرص. سكر سريع الامتصاص لعلاج الهبوط، وليس بديلًا للسكر","category":"علاج هبوط السكر","offers":{"@type":"Offer","price":20,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}},{"@type":"ListItem","position":15,"item":{"@type":"Product","name":"بسكويت شوفان بلا سكر مضاف، 12 قطعة","description":"محلّى بالستيفيا","category":"محلّيات وأغذية","offers":{"@type":"Offer","price":25,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}},{"@type":"ListItem","position":16,"item":{"@type":"Product","name":"شوكولاتة داكنة بلا سكر 85%، 100 غ","description":"محلاة بالإريثريتول","category":"محلّيات وأغذية","offers":{"@type":"Offer","price":30,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}},{"@type":"ListItem","position":17,"item":{"@type":"Product","name":"شرائط فحص الكيتون في البول، 50 شريطًا","description":"للفحص عند ارتفاع السكر أو المرض، النتيجة خلال 15 ثانية","category":"القياس","offers":{"@type":"Offer","price":40,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}},{"@type":"ListItem","position":18,"item":{"@type":"Product","name":"جهاز اهتزاز لتخفيف ألم الحقن","description":"يوضع قرب موضع الحقن فيخفّ الإحساس بالوخز، مناسب للأطفال","category":"الإبر والتبريد","offers":{"@type":"Offer","price":110,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}},{"@type":"ListItem","position":19,"item":{"@type":"Product","name":"حزام ذراع لحماية الحساس","description":"قماش مرن يغطي الحساس في الرياضة والنوم، مقاسان","category":"الإكسسوارات","offers":{"@type":"Offer","price":55,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}},{"@type":"ListItem","position":20,"item":{"@type":"Product","name":"ملصقات ملونة للحساس، 10 قطع","description":"تتحمل الماء، برسوم تناسب الأطفال","category":"الإكسسوارات","offers":{"@type":"Offer","price":35,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}},{"@type":"ListItem","position":21,"item":{"@type":"Product","name":"قطرات ستيفيا سائلة، 50 مل","description":"بلا سعرات، بضع قطرات تكفي كوب الشاي","category":"محلّيات وأغذية","offers":{"@type":"Offer","price":35,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"OnlineStore","name":"السكري الليبي","url":"https://yagah-sketch.github.io/libyan-diabetes-site/","image":"https://yagah-sketch.github.io/libyan-diabetes-site/assets/share/store.jpg","description":"متجر إلكتروني لمستلزمات مرضى السكري في ليبيا","areaServed":{"@type":"Country","name":"Libya"},"currenciesAccepted":"LYD","paymentAccepted":"Cash, Bank transfer","inLanguage":"ar","contactPoint":{"@type":"ContactPoint","telephone":"+218923172186","contactType":"customer service","availableLanguage":"ar"}},{"@type":"ItemList","name":"منتجات السكري الليبي","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Product","name":"جهاز قياس سكر الدم بالبلوتوث","url":"https://yagah-sketch.github.io/libyan-diabetes-site/p/1.html","image":"https://yagah-sketch.github.io/libyan-diabetes-site/assets/share/1.jpg","description":"نطاق القياس 20–600 mg/dL، يحفظ 500 قراءة ويرسلها إلى الهاتف","category":"القياس","offers":{"@type":"Offer","price":180,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}},{"@type":"ListItem","position":2,"item":{"@type":"Product","name":"شرائط قياس السكر، 50 شريطًا","url":"https://yagah-sketch.github.io/libyan-diabetes-site/p/2.html","image":"https://yagah-sketch.github.io/libyan-diabetes-site/assets/share/2.jpg","description":"متوافقة مع جهاز البلوتوث، تكفيها قطرة دم صغيرة","category":"القياس","offers":{"@type":"Offer","price":95,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}},{"@type":"ListItem","position":3,"item":{"@type":"Product","name":"قلم وخز مع 100 إبرة","url":"https://yagah-sketch.github.io/libyan-diabetes-site/p/3.html","image":"https://yagah-sketch.github.io/libyan-diabetes-site/assets/share/3.jpg","description":"خمسة مستويات لعمق الوخز، إبر رفيعة مقاس 30G","category":"القياس","offers":{"@type":"Offer","price":45,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}},{"@type":"ListItem","position":4,"item":{"@type":"Product","name":"إبر أقلام الحقن 4 مم، 100 إبرة","url":"https://yagah-sketch.github.io/libyan-diabetes-site/p/4.html","image":"https://yagah-sketch.github.io/libyan-diabetes-site/assets/share/4.jpg","description":"مقاس 32G، تركَّب على أغلب أقلام الحقن","category":"الإبر والتبريد","offers":{"@type":"Offer","price":75,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}},{"@type":"ListItem","position":5,"item":{"@type":"Product","name":"حقيبة تبريد بالماء لأقلام الحقن","url":"https://yagah-sketch.github.io/libyan-diabetes-site/p/5.html","image":"https://yagah-sketch.github.io/libyan-diabetes-site/assets/share/5.jpg","description":"تُنقع في الماء فتخفف الحر عن القلم الذي تستعمله، تتسع لقلمين. لا تبرّد كالثلاجة","category":"الإبر والتبريد","offers":{"@type":"Offer","price":140,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}},{"@type":"ListItem","position":6,"item":{"@type":"Product","name":"علبة تبريد كهربائية لأقلام الحقن","url":"https://yagah-sketch.github.io/libyan-diabetes-site/p/6.html","image":"https://yagah-sketch.github.io/libyan-diabetes-site/assets/share/6.jpg","description":"تبريد من 2 إلى 8 درجات، بطارية تعمل 12 ساعة، شحن USB-C","category":"الإبر والتبريد","offers":{"@type":"Offer","price":450,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}},{"@type":"ListItem","position":7,"item":{"@type":"Product","name":"حاوية الإبر المستعملة، 1 لتر","url":"https://yagah-sketch.github.io/libyan-diabetes-site/p/7.html","image":"https://yagah-sketch.github.io/libyan-diabetes-site/assets/share/7.jpg","description":"بلاستيك لا تخترقه الإبر، غطاء يُقفل نهائيًا","category":"الإبر والتبريد","offers":{"@type":"Offer","price":30,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}},{"@type":"ListItem","position":8,"item":{"@type":"Product","name":"لاصقات تثبيت حساس السكر، 20 قطعة","url":"https://yagah-sketch.github.io/libyan-diabetes-site/p/8.html","image":"https://yagah-sketch.github.io/libyan-diabetes-site/assets/share/8.jpg","description":"تتحمل الماء والعرق، لطيفة على الجلد","category":"الإكسسوارات","offers":{"@type":"Offer","price":65,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}},{"@type":"ListItem","position":9,"item":{"@type":"Product","name":"غطاء حماية صلب للحساس","url":"https://yagah-sketch.github.io/libyan-diabetes-site/p/9.html","image":"https://yagah-sketch.github.io/libyan-diabetes-site/assets/share/9.jpg","description":"يحمي الحساس من الصدمات، يُستعمل أكثر من مرة","category":"الإكسسوارات","offers":{"@type":"Offer","price":45,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}},{"@type":"ListItem","position":10,"item":{"@type":"Product","name":"سوار تعريف طبي: مريض سكري","url":"https://yagah-sketch.github.io/libyan-diabetes-site/p/10.html","image":"https://yagah-sketch.github.io/libyan-diabetes-site/assets/share/10.jpg","description":"ستانلس ستيل، نقش بالعربية والإنجليزية، مقاس قابل للتعديل","category":"الإكسسوارات","offers":{"@type":"Offer","price":85,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}},{"@type":"ListItem","position":11,"item":{"@type":"Product","name":"حقيبة لأدوات القياس","url":"https://yagah-sketch.github.io/libyan-diabetes-site/p/11.html","image":"https://yagah-sketch.github.io/libyan-diabetes-site/assets/share/11.jpg","description":"جيوب للجهاز والشرائط وقلم الوخز، سحّاب لا ينفذ منه الماء","category":"الإكسسوارات","offers":{"@type":"Offer","price":70,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}},{"@type":"ListItem","position":12,"item":{"@type":"Product","name":"جوارب لمرضى السكري، 3 أزواج","url":"https://yagah-sketch.github.io/libyan-diabetes-site/p/12.html","image":"https://yagah-sketch.github.io/libyan-diabetes-site/assets/share/12.jpg","description":"بلا خياطة عند الأصابع، حافة لينة لا تضغط على الساق","category":"العناية بالقدم","offers":{"@type":"Offer","price":60,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}},{"@type":"ListItem","position":13,"item":{"@type":"Product","name":"كريم القدم باليوريا 10%، 100 مل","url":"https://yagah-sketch.github.io/libyan-diabetes-site/p/13.html","image":"https://yagah-sketch.github.io/libyan-diabetes-site/assets/share/13.jpg","description":"للكعب الجاف والمتشقق","category":"العناية بالقدم","offers":{"@type":"Offer","price":45,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}},{"@type":"ListItem","position":14,"item":{"@type":"Product","name":"أقراص جلوكوز، 10 أقراص","url":"https://yagah-sketch.github.io/libyan-diabetes-site/p/14.html","image":"https://yagah-sketch.github.io/libyan-diabetes-site/assets/share/14.jpg","description":"4 غرامات في القرص. سكر سريع الامتصاص لعلاج الهبوط، وليس بديلًا للسكر","category":"علاج هبوط السكر","offers":{"@type":"Offer","price":20,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}},{"@type":"ListItem","position":15,"item":{"@type":"Product","name":"بسكويت شوفان بلا سكر مضاف، 12 قطعة","url":"https://yagah-sketch.github.io/libyan-diabetes-site/p/15.html","image":"https://yagah-sketch.github.io/libyan-diabetes-site/assets/share/15.jpg","description":"محلّى بالستيفيا","category":"محلّيات وأغذية","offers":{"@type":"Offer","price":25,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}},{"@type":"ListItem","position":16,"item":{"@type":"Product","name":"شوكولاتة داكنة بلا سكر 85%، 100 غ","url":"https://yagah-sketch.github.io/libyan-diabetes-site/p/16.html","image":"https://yagah-sketch.github.io/libyan-diabetes-site/assets/share/16.jpg","description":"محلاة بالإريثريتول","category":"محلّيات وأغذية","offers":{"@type":"Offer","price":30,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}},{"@type":"ListItem","position":17,"item":{"@type":"Product","name":"شرائط فحص الكيتون في البول، 50 شريطًا","url":"https://yagah-sketch.github.io/libyan-diabetes-site/p/17.html","image":"https://yagah-sketch.github.io/libyan-diabetes-site/assets/share/17.jpg","description":"للفحص عند ارتفاع السكر أو المرض، النتيجة خلال 15 ثانية","category":"القياس","offers":{"@type":"Offer","price":40,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}},{"@type":"ListItem","position":18,"item":{"@type":"Product","name":"جهاز اهتزاز لتخفيف ألم الحقن","url":"https://yagah-sketch.github.io/libyan-diabetes-site/p/18.html","image":"https://yagah-sketch.github.io/libyan-diabetes-site/assets/share/18.jpg","description":"يوضع قرب موضع الحقن فيخفّ الإحساس بالوخز، مناسب للأطفال","category":"الإبر والتبريد","offers":{"@type":"Offer","price":110,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}},{"@type":"ListItem","position":19,"item":{"@type":"Product","name":"حزام ذراع لحماية الحساس","url":"https://yagah-sketch.github.io/libyan-diabetes-site/p/19.html","image":"https://yagah-sketch.github.io/libyan-diabetes-site/assets/share/19.jpg","description":"قماش مرن يغطي الحساس في الرياضة والنوم، مقاسان","category":"الإكسسوارات","offers":{"@type":"Offer","price":55,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}},{"@type":"ListItem","position":20,"item":{"@type":"Product","name":"ملصقات ملونة للحساس، 10 قطع","url":"https://yagah-sketch.github.io/libyan-diabetes-site/p/20.html","image":"https://yagah-sketch.github.io/libyan-diabetes-site/assets/share/20.jpg","description":"تتحمل الماء، برسوم تناسب الأطفال","category":"الإكسسوارات","offers":{"@type":"Offer","price":35,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}},{"@type":"ListItem","position":21,"item":{"@type":"Product","name":"قطرات ستيفيا سائلة، 50 مل","url":"https://yagah-sketch.github.io/libyan-diabetes-site/p/21.html","image":"https://yagah-sketch.github.io/libyan-diabetes-site/assets/share/21.jpg","description":"بلا سعرات، بضع قطرات تكفي كوب الشاي","category":"محلّيات وأغذية","offers":{"@type":"Offer","price":35,"priceCurrency":"LYD","availability":"https://schema.org/InStock","areaServed":"LY"}}}]}]}
+</script>
+
+<!-- نسخة من products.txt يضعها هنا الأمر npm run build، فلا تعدّلها هنا -->
+<script type="text/plain" id="catalog">
+واتساب: 218923172186
+الاتصال: 218923172186
+التوصيل المجاني من: 300
+التوقف قبل انتهاء الصلاحية: 3
+رابط المتجر: https://yagah-sketch.github.io/libyan-diabetes-site/
+منطقة: طرابلس الكبرى
+الرسوم: 10
+المدة: خلال 24–48 ساعة
+المدن: طرابلس، تاجوراء، جنزور، قصر بن غشير
+منطقة: المدن الساحلية
+الرسوم: 25
+المدة: من 2 إلى 4 أيام
+المدن: بنغازي، مصراتة، الزاوية، زليتن، الخمس، صبراتة، زوارة، سرت، أجدابيا
+منطقة: الجبل الأخضر والشرق
+الرسوم: 30
+المدة: من 3 إلى 5 أيام
+المدن: البيضاء، المرج، درنة، طبرق
+منطقة: الجبل الغربي والجنوب
+الرسوم: 35
+المدة: من 4 إلى 7 أيام
+المدن: غريان، يفرن، نالوت، بني وليد، سبها، أوباري، مرزق، غات، الكفرة
+منطقة: مدن أخرى
+الرسوم:
+المدة: نحددها معك
+المدن: ترهونة، الزنتان، غدامس، العزيزية، صرمان، مسلاتة، هون، ودان، شحات، القبة
+منتج: 1
+الاسم: جهاز قياس سكر الدم بالبلوتوث
+السعر: 180
+القسم: القياس
+الوصف: نطاق القياس 20–600 mg/dL، يحفظ 500 قراءة ويرسلها إلى الهاتف
+يلزم معه: 2، 3
+الدليل: القياس
+كلمات البحث: مقياس جلوكوميتر glucometer
+الترتيب: 10
+- العلامة التجارية:
+- الطراز:
+- محتويات العلبة:
+- الضمان:
+منتج: 2
+الاسم: شرائط قياس السكر، 50 شريطًا
+السعر: 95
+القسم: القياس
+الوصف: متوافقة مع جهاز البلوتوث، تكفيها قطرة دم صغيرة
+الصلاحية: 2027/09
+يلزم معه: 3
+الدليل: القياس
+التنبيه: الشرائط
+الترتيب: 10
+- العلامة التجارية:
+- تناسب أجهزة:
+منتج: 3
+الاسم: قلم وخز مع 100 إبرة
+السعر: 45
+القسم: القياس
+الوصف: خمسة مستويات لعمق الوخز، إبر رفيعة مقاس 30G
+الصلاحية: 2028/03
+يلزم معه: 7
+الدليل: القياس
+كلمات البحث: لانست لانسيت شكاكة شكاكات دبوس دبابيس lancet lancets
+الترتيب: 7
+- العلامة التجارية:
+منتج: 4
+الاسم: إبر أقلام الحقن 4 مم، 100 إبرة
+السعر: 75
+القسم: الإبر والتبريد
+الوصف: مقاس 32G، تركَّب على أغلب أقلام الحقن
+الصلاحية: 2028/01
+يلزم معه: 7
+الترتيب: 9
+- العلامة التجارية:
+- تناسب أقلام:
+منتج: 5
+الاسم: حقيبة تبريد بالماء لأقلام الحقن
+السعر: 140
+القسم: الإبر والتبريد
+الوصف: تُنقع في الماء فتخفف الحر عن القلم الذي تستعمله، تتسع لقلمين. لا تبرّد كالثلاجة
+الترتيب: 9
+- العلامة التجارية:
+- مدة التبريد كما تذكرها الشركة:
+منتج: 6
+الاسم: علبة تبريد كهربائية لأقلام الحقن
+السعر: 450
+القسم: الإبر والتبريد
+الوصف: تبريد من 2 إلى 8 درجات، بطارية تعمل 12 ساعة، شحن USB-C
+كلمات البحث: ثلاجة براد حقيبة fridge
+الترتيب: 6
+- العلامة التجارية:
+- الطراز:
+- محتويات العلبة:
+- الضمان:
+منتج: 7
+الاسم: حاوية الإبر المستعملة، 1 لتر
+السعر: 30
+القسم: الإبر والتبريد
+الوصف: بلاستيك لا تخترقه الإبر، غطاء يُقفل نهائيًا
+كلمات البحث: صندوق علبة سلة نفايات قمامة
+الترتيب: 5
+منتج: 8
+الاسم: لاصقات تثبيت حساس السكر، 20 قطعة
+السعر: 65
+القسم: الإكسسوارات
+الوصف: تتحمل الماء والعرق، لطيفة على الجلد
+التنبيه: الحساس
+الترتيب: 8
+- تناسب حساسات:
+منتج: 9
+الاسم: غطاء حماية صلب للحساس
+السعر: 45
+القسم: الإكسسوارات
+الوصف: يحمي الحساس من الصدمات، يُستعمل أكثر من مرة
+التنبيه: الحساس
+الترتيب: 6
+- يناسب حساسات:
+منتج: 10
+الاسم: سوار تعريف طبي: مريض سكري
+السعر: 85
+القسم: الإكسسوارات
+الوصف: ستانلس ستيل، نقش بالعربية والإنجليزية، مقاس قابل للتعديل
+الترتيب: 7
+منتج: 11
+الاسم: حقيبة لأدوات القياس
+السعر: 70
+القسم: الإكسسوارات
+الوصف: جيوب للجهاز والشرائط وقلم الوخز، سحّاب لا ينفذ منه الماء
+الترتيب: 6
+منتج: 12
+الاسم: جوارب لمرضى السكري، 3 أزواج
+السعر: 60
+القسم: العناية بالقدم
+الوصف: بلا خياطة عند الأصابع، حافة لينة لا تضغط على الساق
+المقاسات: 35–38، 39–42، 43–46
+سؤال المقاس: مقاس حذائك
+الدليل: القدم
+الترتيب: 7
+- الخامة:
+منتج: 13
+الاسم: كريم القدم باليوريا 10%، 100 مل
+السعر: 45
+القسم: العناية بالقدم
+الوصف: للكعب الجاف والمتشقق
+الصلاحية: 2027/12
+الدليل: القدم
+الترتيب: 5
+- العلامة التجارية:
+منتج: 14
+الاسم: أقراص جلوكوز، 10 أقراص
+السعر: 20
+القسم: علاج هبوط السكر
+الوصف: 4 غرامات في القرص. سكر سريع الامتصاص لعلاج الهبوط، وليس بديلًا للسكر
+الصلاحية: 2027/06
+الدليل: الهبوط
+الترتيب: 8
+- العلامة التجارية:
+منتج: 15
+الاسم: بسكويت شوفان بلا سكر مضاف، 12 قطعة
+السعر: 25
+القسم: محلّيات وأغذية
+الوصف: محلّى بالستيفيا
+الصلاحية: 2027/04
+الترتيب: 4
+- العلامة التجارية:
+- الكربوهيدرات في القطعة:
+- المكونات:
+منتج: 16
+الاسم: شوكولاتة داكنة بلا سكر 85%، 100 غ
+السعر: 30
+القسم: محلّيات وأغذية
+الوصف: محلاة بالإريثريتول
+الصلاحية: 2027/05
+الترتيب: 5
+- العلامة التجارية:
+- الكربوهيدرات في 100 غ:
+- المكونات:
+منتج: 17
+الاسم: شرائط فحص الكيتون في البول، 50 شريطًا
+السعر: 40
+القسم: القياس
+الوصف: للفحص عند ارتفاع السكر أو المرض، النتيجة خلال 15 ثانية
+الصلاحية: 2027/08
+الترتيب: 6
+- العلامة التجارية:
+منتج: 18
+الاسم: جهاز اهتزاز لتخفيف ألم الحقن
+السعر: 110
+القسم: الإبر والتبريد
+الوصف: يوضع قرب موضع الحقن فيخفّ الإحساس بالوخز، مناسب للأطفال
+الترتيب: 6
+- العلامة التجارية:
+- الضمان:
+منتج: 19
+الاسم: حزام ذراع لحماية الحساس
+السعر: 55
+القسم: الإكسسوارات
+الوصف: قماش مرن يغطي الحساس في الرياضة والنوم، مقاسان
+المقاسات: صغير، كبير
+سؤال المقاس: المقاس
+التنبيه: الحساس
+الترتيب: 5
+- يناسب حساسات:
+منتج: 20
+الاسم: ملصقات ملونة للحساس، 10 قطع
+السعر: 35
+القسم: الإكسسوارات
+الوصف: تتحمل الماء، برسوم تناسب الأطفال
+التنبيه: الحساس
+الترتيب: 5
+- تناسب حساسات:
+منتج: 21
+الاسم: قطرات ستيفيا سائلة، 50 مل
+السعر: 35
+القسم: محلّيات وأغذية
+الوصف: بلا سعرات، بضع قطرات تكفي كوب الشاي
+الصلاحية: 2027/10
+الترتيب: 6
+- العلامة التجارية:
+باقة: 34
+الاسم: باقة البداية
+السعر: 320
+الوصف: جهاز القياس ومعه شرائطه وقلم الوخز، لمن يبدأ القياس في بيته
+تشمل: 1، 2، 3
+باقة: 31
+الاسم: باقة القياس الشهرية
+السعر: 205
+الوصف: ما يكفي لقياس ثلاث مرات يوميًا مدة شهر
+تشمل: 2×2، 3
+باقة: 32
+الاسم: باقة الصيف والسفر
+السعر: 230
+الوصف: لحر الصيف وهبوط السكر خارج البيت
+تشمل: 5، 14×2، 10
+بارزة: نعم
+باقة: 33
+الاسم: باقة حماية الحساس
+السعر: 145
+الوصف: لتثبيت الحساس وحمايته في العمل والرياضة
+تشمل: 8، 9، 19
 </script>
 
 <script>
-/* ===== إعدادات المتجر: عدّلها هنا ===== */
-const STORE_WHATSAPP = "218923172186"; // رقم واتساب المتجر بصيغة دولية بلا + ولا أصفار في أوله
-const STORE_PHONE = "218923172186";    // رقم الاتصال الهاتفي بالصيغة نفسها. اتركه "" إن لم ترد استقبال المكالمات
+/* إن لم يبدأ كود المتجر لأي سبب (خطأ في تعديله، أو هاتف قديم لا يفهمه) رأى الزبون طريق الطلب عبر واتساب بدل أزرار لا تستجيب.
+   هذا الجزء منفصل حتى لا يوقفه ما أوقف المتجر، ومكتوب بصيغة قديمة عمدًا لتفهمه كل الهواتف. */
+document.addEventListener("DOMContentLoaded", function(){
+  if (window.storeReady) return;
+  var strip = document.getElementById("broken"), wa = strip.getElementsByTagName("a")[0].href;
+  strip.removeAttribute("hidden");
+  document.addEventListener("click", function(e){
+    for (var b = e.target; b && b.getAttribute; b = b.parentNode)
+      if (b.getAttribute("data-add")){
+        e.stopPropagation();
+        window.open(wa + "?text=" + encodeURIComponent("السلام عليكم، أريد أن أطلب" + b.getElementsByTagName("span")[0].textContent), "_blank");
+      }
+  }, true);
+});
+</script>
+
+<script>
+/* ===== إعدادات المتجر =====
+   المنتجات والأسعار والباقات والتوصيل ورقم واتساب في الملف products.txt، لا هنا. وهذا ما يندر تغييره. */
 const PHONE_STARTS = ["091","092","093","094"]; // بدايات أرقام الزبائن المقبولة في نموذج الطلب، ولا يُقبل غيرها
-const MAX_QTY = 10;                    // الحد الأقصى للقطع من المنتج الواحد في الطلب
-const FREE_FROM = 300;                 // توصيل مجاني ابتداءً من هذا المبلغ
-const STOP_SELLING_MONTHS = 3;         // يتوقف بيع المنتج تلقائيًا حين يبقى على انتهاء صلاحيته هذا العدد من الأشهر
-/* fee: رسوم التوصيل بالدينار، أو null لمدينة لم تحدد رسومها بعد: يطلب الزبون، وتخبره بالرسوم حين تتصل به.
-   لتحديد رسوم مدينة منها انقل اسمها إلى المنطقة المناسبة. */
-const ZONES = [
-  {id:"trp", n:"طرابلس الكبرى", fee:10, eta:"خلال 24–48 ساعة", cities:["طرابلس","تاجوراء","جنزور","قصر بن غشير"]},
-  {id:"coast", n:"المدن الساحلية", fee:25, eta:"من 2 إلى 4 أيام", cities:["بنغازي","مصراتة","الزاوية","زليتن","الخمس","صبراتة","زوارة","سرت","أجدابيا"]},
-  {id:"east", n:"الجبل الأخضر والشرق", fee:30, eta:"من 3 إلى 5 أيام", cities:["البيضاء","المرج","درنة","طبرق"]},
-  {id:"inland", n:"الجبل الغربي والجنوب", fee:35, eta:"من 4 إلى 7 أيام", cities:["غريان","يفرن","نالوت","بني وليد","سبها","أوباري","مرزق","غات","الكفرة"]},
-  {id:"tbd", n:"مدن أخرى", fee:null, eta:"نحددها معك", cities:["ترهونة","الزنتان","غدامس","العزيزية","صرمان","مسلاتة","هون","ودان","شحات","القبة"]}
-];
-const OTHER_CITY = "other"; // خيار «مدينة أخرى» الذي يكتب فيه الزبون اسم مدينته
+const MAX_QTY = 10;                             // الحد الأقصى للقطع من المنتج الواحد في الطلب
+const OTHER_CITY = "other";                     // خيار «مدينة أخرى» الذي يكتب فيه الزبون اسم مدينته
 
 const ICON = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const ICONS = {
@@ -1027,41 +1309,6 @@ const SYNONYMS = [
 const STOP = "في من على إلى عن مع أو و يا ال هل كم بكم سعر ثمن أريد نبي نبغي عندكم the for of and";
 const WEAK = "سكر سكري سكريين مرضى مريض طبي طبية أغراض مستلزمات منتج منتجات diabetes diabetic";
 
-/* أسعار وتواريخ تجريبية تُستبدل ببياناتك الحقيقية.
-   exp: آخر شهر صلاحية (سنة، شهر). يتوقف البيع قبله تلقائيًا بمدة STOP_SELLING_MONTHS، وتتوقف معه كل باقة فيها المنتج.
-   stop: مدة خاصة بهذا المنتج بالأشهر، إن أردت غير المدة العامة.
-   off:true يوقف بيع المنتج يدويًا (نفد مثلًا)، ويوقف معه كل باقة فيها المنتج.
-   o: السعر قبل الخصم، لا تضعه إلا إذا كان سعرًا سابقًا حقيقيًا.
-   st:"back": شارة «متوفر من جديد»، لا تضعها إلا إذا كانت صحيحة.
-   k: كلمات أخرى يبحث بها الزبائن عن هذا المنتج وحده، ولا تظهر في الصفحة.
-   sizes: المقاسات التي يختار منها الزبون، وlabel عنوان الخانة. ومن لم يختر تسأله عن مقاسه حين تتصل به.
-   fit: تنبيه من جدول FIT أدناه، للمنتج الذي لا يناسب كل جهاز.
-   with: أرقام منتجات يحتاج إليها من يشتري هذا، تُقترح في السلة وفي صفحة المنتج.
-   guide: دليل من «دليل السكري اليومي» يتصل بالمنتج: test أو hypo أو foot. */
-const PRODUCTS = [
-  {id:1,c:"test",i:"meter",n:"جهاز قياس سكر الدم بالبلوتوث",s:"نطاق القياس 20–600 mg/dL، يحفظ 500 قراءة ويرسلها إلى الهاتف",k:"مقياس جلوكوميتر glucometer",p:180,pop:10,with:[2,3],guide:"test"},
-  {id:2,c:"test",i:"strips",n:"شرائط قياس السكر، 50 شريطًا",s:"متوافقة مع جهاز البلوتوث، تكفيها قطرة دم صغيرة",p:95,pop:10,exp:[2027,9],with:[3],fit:"strips",guide:"test"},
-  {id:3,c:"test",i:"lancet",n:"قلم وخز مع 100 إبرة",s:"خمسة مستويات لعمق الوخز، إبر رفيعة مقاس 30G",k:"لانست لانسيت شكاكة شكاكات دبوس دبابيس lancet lancets",p:45,pop:7,exp:[2028,3],with:[7],guide:"test"},
-  {id:4,c:"needles",i:"needle",n:"إبر أقلام الحقن 4 مم، 100 إبرة",s:"مقاس 32G، تركَّب على أغلب أقلام الحقن",p:75,pop:9,exp:[2028,1],with:[7]},
-  {id:5,c:"needles",i:"cool",n:"حقيبة تبريد بالماء لأقلام الحقن",s:"تُنقع في الماء فتخفف الحر عن القلم الذي تستعمله، تتسع لقلمين. لا تبرّد كالثلاجة",p:140,pop:9},
-  {id:6,c:"needles",i:"cool",n:"علبة تبريد كهربائية لأقلام الحقن",s:"تبريد من 2 إلى 8 درجات، بطارية تعمل 12 ساعة، شحن USB-C",k:"ثلاجة براد حقيبة fridge",p:450,pop:6},
-  {id:7,c:"needles",i:"bin",n:"حاوية الإبر المستعملة، 1 لتر",s:"بلاستيك لا تخترقه الإبر، غطاء يُقفل نهائيًا",k:"صندوق علبة سلة نفايات قمامة",p:30,pop:5},
-  {id:8,c:"acc",i:"sensor",n:"لاصقات تثبيت حساس السكر، 20 قطعة",s:"تتحمل الماء والعرق، لطيفة على الجلد",p:65,pop:8,fit:"sensor"},
-  {id:9,c:"acc",i:"sensor",n:"غطاء حماية صلب للحساس",s:"يحمي الحساس من الصدمات، يُستعمل أكثر من مرة",p:45,pop:6,fit:"sensor"},
-  {id:10,c:"acc",i:"tag",n:"سوار تعريف طبي: مريض سكري",s:"ستانلس ستيل، نقش بالعربية والإنجليزية، مقاس قابل للتعديل",p:85,pop:7},
-  {id:11,c:"acc",i:"pouch",n:"حقيبة لأدوات القياس",s:"جيوب للجهاز والشرائط وقلم الوخز، سحّاب لا ينفذ منه الماء",p:70,pop:6},
-  {id:12,c:"care",i:"sock",n:"جوارب لمرضى السكري، 3 أزواج",s:"بلا خياطة عند الأصابع، حافة لينة لا تضغط على الساق",p:60,pop:7,sizes:{label:"مقاس حذائك",of:["35–38","39–42","43–46"]},guide:"foot"},
-  {id:13,c:"care",i:"tube",n:"كريم القدم باليوريا 10%، 100 مل",s:"للكعب الجاف والمتشقق",p:45,pop:5,exp:[2027,12],guide:"foot"},
-  {id:14,c:"hypo",i:"tablet",n:"أقراص جلوكوز، 10 أقراص",s:"4 غرامات في القرص. سكر سريع الامتصاص لعلاج الهبوط، وليس بديلًا للسكر",p:20,pop:8,exp:[2027,6],guide:"hypo"},
-  {id:15,c:"food",i:"box",n:"بسكويت شوفان بلا سكر مضاف، 12 قطعة",s:"محلّى بالستيفيا",p:25,pop:4,exp:[2027,4]},
-  {id:16,c:"food",i:"box",n:"شوكولاتة داكنة بلا سكر 85%، 100 غ",s:"محلاة بالإريثريتول",p:30,pop:5,exp:[2027,5]},
-  {id:17,c:"test",i:"strips",n:"شرائط فحص الكيتون في البول، 50 شريطًا",s:"للفحص عند ارتفاع السكر أو المرض، النتيجة خلال 15 ثانية",p:40,pop:6,exp:[2027,8]},
-  {id:18,c:"needles",i:"buzz",n:"جهاز اهتزاز لتخفيف ألم الحقن",s:"يوضع قرب موضع الحقن فيخفّ الإحساس بالوخز، مناسب للأطفال",p:110,pop:6},
-  {id:19,c:"acc",i:"band",n:"حزام ذراع لحماية الحساس",s:"قماش مرن يغطي الحساس في الرياضة والنوم، مقاسان",p:55,pop:5,sizes:{label:"المقاس",of:["صغير","كبير"]},fit:"sensor"},
-  {id:20,c:"acc",i:"sensor",n:"ملصقات ملونة للحساس، 10 قطع",s:"تتحمل الماء، برسوم تناسب الأطفال",p:35,pop:5,fit:"sensor"},
-  {id:21,c:"food",i:"drop",n:"قطرات ستيفيا سائلة، 50 مل",s:"بلا سعرات، بضع قطرات تكفي كوب الشاي",p:35,pop:6,exp:[2027,10]}
-];
-
 /* ما لا يناسب كل جهاز: تنبيه يراه الزبون قبل أن يطلب، ورسالة جاهزة يسألنا بها.
    own: إن كان هذا المنتج في السلة نفسها فلا حاجة إلى التنبيه */
 const FIT = {
@@ -1069,14 +1316,132 @@ const FIT = {
   sensor: {warn:"أحجام الحساسات تختلف، فتأكد قبل الطلب أن ما اخترته يناسب حساسك.", ask:"أرسل لنا صورة حساسك", msg:"هل يناسب حساسي؟ هذه صورته:"}
 };
 
-/* الباقات: items = [[رقم المنتج، الكمية]]. وtop:1 للباقة التي تُعرض عريضة في أول القسم */
-const BUNDLES = [
-  {id:34,n:"باقة البداية",d:"جهاز القياس ومعه شرائطه وقلم الوخز، لمن يبدأ القياس في بيته",items:[[1,1],[2,1],[3,1]],p:320},
-  {id:31,n:"باقة القياس الشهرية",d:"ما يكفي لقياس ثلاث مرات يوميًا مدة شهر",items:[[2,2],[3,1]],p:205},
-  {id:32,n:"باقة الصيف والسفر",d:"لحر الصيف وهبوط السكر خارج البيت",items:[[5,1],[14,2],[10,1]],p:230,top:1},
-  {id:33,n:"باقة حماية الحساس",d:"لتثبيت الحساس وحمايته في العمل والرياضة",items:[[8,1],[9,1],[19,1]],p:145}
-];
+/* رسم كل منتج في الإيصال برقمه، وللمنتج الجديد رسم قسمه */
+const ICON_OF = {1:"meter",2:"strips",3:"lancet",4:"needle",5:"cool",6:"cool",7:"bin",8:"sensor",9:"sensor",10:"tag",11:"pouch",12:"sock",13:"tube",14:"tablet",15:"box",16:"box",17:"strips",18:"buzz",19:"band",20:"sensor",21:"drop"};
+const CAT_ICON = {test:"meter", needles:"needle", hypo:"tablet", acc:"sensor", care:"tube", food:"box"};
+
+/* ===== تنظيف النصوص ===== */
+const esc = v => String(v).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const latinDigits = t => t.replace(/[٠-٩۰-۹]/g, c => c.charCodeAt(0) & 15);
+const norm = t => latinDigits(t).toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/[ىئ]/g,"ي").replace(/ؤ/g,"و");
+const wordsOf = t => norm(t).replace(/(\d)(?=[^\d\s])/g,"$1 ").split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+const cut = (w, re) => { const x = w.replace(re,""); return x.length > 2 ? x : w; };
+const plain = w => cut(w, /^(وال|بال|كال|لل|ال)/);                 // «للحساس» و«الحساس»: حساس
+/* هل تختلف الكلمتان بحرف واحد، ناقص أو زائد أو مبدل أو مقدَّم؟ */
+function near(a, b){
+  if (a[0] !== b[0] || Math.min(a.length, b.length) < 4 || Math.abs(a.length - b.length) > 1) return false;
+  let i = 0; while (i < a.length && a[i] === b[i]) i++;
+  const x = a.slice(i), y = b.slice(i);
+  return x.slice(1) === y.slice(1) || x === y.slice(1) || x.slice(1) === y || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2));
+}
+
+/* ===== قراءة ملف المتجر products.txt =====
+   كل سطر فيه «خانة: قيمة». والخطأ في سطر لا يوقف المتجر ولا بقية المنتجات: ما فيه خطأ يبقى على حاله
+   في آخر نسخة سليمة (base)، ويُسجَّل رقم السطر وطريقة إصلاحه في errors. وnotes ما يُعمل به ويحسن أن يُراجع.
+   يعرضها كلها رابط المتجر مع ‎#check. */
+const tidy = t => t.replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g,"").replace(/\s+/g," ").trim();
+const packed = text => text.split("\n").map(tidy).filter(t => t && t[0] !== "#").join("\n"); // الملف بلا شرحه
+const fieldKey = t => wordsOf(t).map(plain).join(" "); // «الصلاحية» و«الصلاحيه» و«صلاحية» خانة واحدة
+const oops = msg => { throw new Error(msg); };
+const asText = v => v;
+const asList = v => v.split(/[،,]/).map(tidy).filter(Boolean);
+const asFee = v => { const t = latinDigits(v).replace(/^(\d{1,3})[,٬،](\d{3})(?!\d)/,"$1$2").replace("٫",".").replace(/\s*(د\.? ?ل\.?|دينار.*|أشهر|شهور|شهر.?.?)$/,""); return /^\d{1,6}(\.\d{1,3})?$/.test(t) ? +t : oops(`«${v}» ليس رقمًا${/o/i.test(v) ? "، ففيه الحرف O مكان الصفر" : ""}. اكتبه مثل 95 أو 12.5`); };
+const asNumber = v => asFee(v) || oops("لا يصح أن يكون صفرًا");
+const asId = v => /^\d{1,4}$/.test(latinDigits(v)) ? +latinDigits(v) : oops(`«${v}» ليس رقم منتج`);
+const asParts = v => asList(v).map(x => { const [id, q = "1", more] = x.split(/\s*[×xX*✕]\s*/); return more || !+latinDigits(q) ? oops(`«${x}» غير مفهوم. اكتب رقم المنتج، أو 14×2 لقطعتين منه`) : [asId(id), asId(q)]; });
+const asMonth = v => {
+  const [a, b] = latinDigits(v).split(/\D+/).map(Number), [y, m] = a > 12 ? [a, b] : [b, a];
+  return y > 2019 && y < 2100 && m > 0 && m < 13 ? [y, m] : oops(`«${v}» ليس تاريخًا. اكتب السنة ثم الشهر، مثل 2027/09`);
+};
+const asChoice = map => v => { const k = Object.keys(map).find(k => fieldKey(k) === fieldKey(v)); return k ? map[k] : oops(`«${v}» غير معروف. اختر من: ${Object.keys(map).join("، ")}`); };
+const asPhone = v => { const t = latinDigits(v).replace(/[^\d]/g,"").replace(/^00/,""); return /^218\d{8,9}$/.test(t) ? t : oops(`«${v}» ليس رقمًا دوليًا. اكتبه مثل 218912345678`); };
+const asPhoto = v => /^[\w-]+\.(jpe?g|png|webp|avif)$/i.test(v) ? v : oops(`«${v}» ليس اسم صورة. اكتبه بحروف أو أرقام إنجليزية، مثل 2.webp`);
+const asUrl = v => /^https:\/\/[^\s"]+$/.test(v) ? v.replace(/\/*$/,"/") : oops(`«${v}» ليس رابطًا. اكتبه كاملًا، وأوله https://`);
+/* أبواب الملف وخاناتها: اسم الخانة في الكود، وكيف تُقرأ، و1 لما لا بد منه */
+const SPEC = {
+  "المتجر": {"واتساب":["wa",asPhone,1], "الاتصال":["tel",asPhone], "التوصيل المجاني من":["free",asNumber,1], "التوقف قبل انتهاء الصلاحية":["stop",asNumber,1], "رابط المتجر":["url",asUrl]},
+  "منطقة": {"الرسوم":["fee",asFee], "المدة":["eta",asText,1], "المدن":["cities",asList,1]},
+  "منتج": {"الاسم":["n",asText,1], "السعر":["p",asNumber,1], "القسم":["c",asChoice(Object.fromEntries(CATS.slice(1).map(c=>[c.n,c.id]))),1], "الوصف":["s",asText],
+    "الصلاحية":["exp",asMonth], "متوفر":["on",asChoice({"نعم":true,"لا":false,"نفد":false})], "الصورة":["img",asPhoto], "السعر السابق":["o",asNumber], "المقاسات":["of",asList], "سؤال المقاس":["ask",asText],
+    "يلزم معه":["with",v=>asList(v).map(asId)], "الدليل":["guide",asChoice({"القياس":"test","الهبوط":"hypo","القدم":"foot"})], "التنبيه":["fit",asChoice({"الشرائط":"strips","الحساس":"sensor"})],
+    "كلمات البحث":["k",asText], "الشارة":["st",asText], "الترتيب":["pop",asNumber], "التوقف قبل انتهاء الصلاحية":["stop",asFee]},
+  "باقة": {"الاسم":["n",asText,1], "السعر":["p",asNumber,1], "تشمل":["items",asParts,1], "الوصف":["d",asText], "بارزة":["top",asChoice({"نعم":1,"لا":0})]}
+};
+const SPEC_KEYS = Object.fromEntries(Object.entries(SPEC).map(([kind, f]) => [kind, Object.fromEntries(Object.entries(f).map(([n, x]) => [fieldKey(n), x]))]));
+function readCatalog(text, base){
+  const errors = [], notes = [], recs = [{kind:"المتجر", v:{}, facts:[]}];
+  const nameOf = r => r.kind === "المتجر" ? "إعدادات المتجر" : r.kind === "منطقة" ? `منطقة «${r.id}»` : `${r.kind === "منتج" ? "المنتج" : "الباقة"} ${r.id}`;
+  const say = (r, line, msg) => { r.bad = true; errors.push({line, who:nameOf(r), msg}); };
+  const note = (r, msg) => notes.push({line:r.line, who:nameOf(r), msg});
+  if (text.includes("\uFFFD")){ say(recs[0], 1, "الملف محفوظ بترميز لا يقرؤه المتصفح. احفظه من جديد بترميز UTF-8"); text = ""; }
+  text.split("\n").forEach((raw, i) => {
+    const t = tidy(raw), line = i+1, now = recs[recs.length-1];
+    if (!t || t[0] === "#") return;
+    const m = t.match(/^([-–—•]\s*)?([^:：]+?)\s*[:：]\s*(.*)$/);
+    if (!m) return say(now, line, `السطر «${t.slice(0,40)}» بلا نقطتين بين الخانة وقيمتها`);
+    const [, dash, name, value] = m, key = fieldKey(name);
+    if (/[<>]/.test(t)) return say(now, line, `احذف العلامتين < و > من السطر`);
+    if (dash){ if (now.kind === "منتج" || now.kind === "باقة") now.facts.push([name, value]); else say(now, line, "سطور الشرطة للمنتجات والباقات فقط"); return; }
+    const kinds = Object.keys(SPEC).slice(1), kind = kinds.find(k => fieldKey(k) === key) || kinds.find(k => near(norm(k), norm(name)));
+    if (kind){
+      const id = kind === "منطقة" ? value : /^\d{1,4}$/.test(latinDigits(value)) ? +latinDigits(value) : 0, rec = {kind, id, line, v:{}, facts:[]};
+      const twin = id && recs.find(r => r.id === id);
+      recs.push(rec);
+      if (fieldKey(kind) !== key) say(rec, line, `«${name}» غير معروفة. هل تقصد «${kind}»؟`);
+      if (!id) say(rec, line, `«${value}» ليس رقمًا. اكتب بعد كلمة «${kind}» رقمًا لم تستعمله من قبل`);
+      if (twin){ twin.bad = true; say(rec, line, `الرقم مستعمل قبله في السطر ${twin.line}`); }
+      return;
+    }
+    const field = SPEC_KEYS[now.kind][key];
+    if (!field){
+      const like = Object.keys(SPEC[now.kind]).find(n => near(norm(n), norm(name)));
+      return say(now, line, `«${name}» ليست خانة معروفة${like ? `. هل تقصد «${like}»؟` : ""}`);
+    }
+    if (!value) return;
+    if (field[0] in now.v) return say(now, line, `خانة «${name}» مكررة`);
+    try { now.v[field[0]] = field[1](value); } catch(e){ say(now, line, `${name}: ${e.message}`); }
+  });
+  for (const r of recs) if (!r.bad) for (const [n, [k,,must]] of Object.entries(SPEC[r.kind])) if (must && !(k in r.v)) say(r, r.line || 1, `ينقصه سطر «${n}»`);
+  const of = kind => recs.filter(r => r.kind === kind), old = (list, id) => base && base[list].find(x => x.id === id);
+  /* السليم من الملف، والخاطئ (false) من النسخة السابقة. وما دام في الملف خطأ بقي ما غاب عنه، وبقي الترتيب، فقد يكون الخطأ هو الذي غيّبه */
+  const merge = (list, rows) => {
+    const all = new Map(rows.filter(Boolean).map(x => [x.id, x]));
+    if (!errors.length || !base) return [...all.values()];
+    return [...base[list].map(x => all.get(x.id) || x), ...[...all.values()].filter(x => !old(list, x.id))];
+  };
+  let products = merge("products", of("منتج").map(r => {
+    const {of:list, ask, on, ...v} = r.v;
+    const was = old("products", r.id);
+    if (v.o && v.o <= v.p) say(r, r.line, "«السعر السابق» يجب أن يكون أعلى من السعر");
+    if (!r.bad && !v.exp && (v.c === "food" || v.c === "hypo")) say(r, r.line, "ينقصه سطر «الصلاحية»، ولا يُباع غذاء ولا أقراص جلوكوز بلا تاريخ");
+    if (!r.bad && was && (v.p > was.p*2 || v.p < was.p/2)) note(r, `سعره ${v.p}، وكان ${was.p}. تأكد أنه ليس خطأ في الكتابة`);
+    return !r.bad && {id:r.id, i:ICON_OF[r.id] || CAT_ICON[v.c], s:"", pop:1, ...v, off:on === false, ...(list ? {sizes:{label:ask || "المقاس", of:list}} : {}), facts:r.facts};
+  }));
+  const has = id => products.some(x => x.id === id);
+  for (const r of of("منتج")) (r.v.with || []).filter(id => !has(id)).forEach(id => note(r, `«يلزم معه» يذكر المنتج ${id}، وهو غير موجود`));
+  const bundles = merge("bundles", of("باقة").map(r => {
+    if (!r.bad) r.v.items.filter(([id]) => !has(id)).forEach(([id]) => say(r, r.line, `«تشمل» تذكر المنتج ${id}، وهو غير موجود`));
+    return !r.bad && {id:r.id, d:"", ...r.v, facts:r.facts};
+  })).filter(b => b.items.every(([id]) => has(id)));
+  products = products.map(p => p.with ? {...p, with:p.with.filter(has)} : p);
+  const {v, bad} = recs[0], zones = of("منطقة"), was = base || {};
+  return {
+    wa:v.wa || was.wa, tel:v.tel || (bad && was.tel) || "", free:v.free || was.free, stop:v.stop || was.stop, url:v.url || (bad && was.url) || "",
+    zones: base && (!zones.length || zones.some(r => r.bad)) ? base.zones : zones.map(r => ({n:r.id, fee:null, ...r.v})),
+    ...(products.length || !base ? {products, bundles} : {products:base.products, bundles:base.bundles}), errors, notes
+  };
+}
+const $ = id => document.getElementById(id);
+const BUILT = $("catalog").textContent.trim(); // نسخة الملف التي ضمّتها أداة البناء إلى الصفحة، يبدأ بها المتجر فورًا
+let CATALOG, STORE_WHATSAPP, STORE_PHONE, FREE_FROM, STOP_SELLING_MONTHS, ZONES, PRODUCTS, BUNDLES;
+function useCatalog(c){
+  CATALOG = c;
+  ({wa:STORE_WHATSAPP, tel:STORE_PHONE, free:FREE_FROM, stop:STOP_SELLING_MONTHS, zones:ZONES, products:PRODUCTS, bundles:BUNDLES} = c);
+}
+useCatalog(readCatalog(BUILT));
+const PAGES = new Set([...PRODUCTS, ...BUNDLES].map(x=>x.id)); // ما بُنيت له صفحة مشاركة في المجلد p
 const findItem = id => PRODUCTS.find(x=>x.id==id) || BUNDLES.find(x=>x.id==id);
+const about = x => x.s || x.d || ""; // الوصف، وقد لا يُكتب
 const partsOf = x => x.items ? x.items.map(([id])=>findItem(id)) : [x]; // منتجات الباقة، أو المنتج نفسه
 const bundleWorth = b => b.items.reduce((t,[id,q])=>t+findItem(id).p*q,0);
 
@@ -1088,9 +1453,7 @@ const isOn = x => x.items ? x.items.every(([id]) => isOn(findItem(id))) : !x.off
 // بلا فواصل آلاف: الدينار ألف درهم، فصيغة «11.495» تُقرأ أحد عشر دينارًا وكسورًا
 const nf = new Intl.NumberFormat("en-US",{useGrouping:false, maximumFractionDigits:3});
 const money = n => nf.format(n) + "\u00a0د.ل"; // مسافة لا تنقسم: لا ينفصل الرقم عن عملته في آخر السطر
-const $ = id => document.getElementById(id);
 const catName = id => CATS.find(c=>c.id===id).n;
-const latinDigits = t => t.replace(/[٠-٩۰-۹]/g, c => c.charCodeAt(0) & 15);
 const zoneOf = city => ZONES.find(z=>z.cities.includes(city));
 const phoneText = n => `<bdi dir="ltr">+${n.slice(0,3)} ${n.slice(3,5)} ${n.slice(5,8)} ${n.slice(8)}</bdi>`;
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1104,7 +1467,7 @@ const COUNT_FORMS = {
 };
 function countAr(n, kind){
   const [one,two,few,many,hundred] = COUNT_FORMS[kind];
-  if (!n) return `لا ${{product:"منتجات", result:"نتائج"}[kind]}`;
+  if (!n) return `لا ${{product:"منتجات", bundle:"باقات", result:"نتائج"}[kind]}`;
   if (n===1) return one;
   if (n===2) return two;
   const k = n % 100;
@@ -1160,6 +1523,37 @@ function setPending(o){ pending = o; write("localStorage", ORDER_KEY, o); render
 /* هل ما زال الطلب المحفوظ مطابقًا للسلة وأسعارها ومقاساتها الآن؟ */
 const inSync = () => !!pending && Object.keys(cart).length === pending.items.length
   && pending.items.every(x => cart[x.id] === x.q && findItem(x.id).p === x.p && (x.size||"") === sizeText(findItem(x.id)));
+/* الزبون العائد: إن اختار «تذكّر بياناتي» حفظنا في جهازه بيانات التوصيل وما طلبه، حين يفتح به واتساب، فيعيد الطلب بضغطتين.
+   يمحوها متى شاء، وتُمحى وحدها بعد سنة من آخر طلب. missed: ما توقف بيعه من ذلك الطلب */
+const KEEP_KEY = "ly-diab-again", KEEP_DAYS = 365;
+function loadKept(){
+  const k = read("localStorage", KEEP_KEY), good = k && k.form && Date.now() - k.at < KEEP_DAYS * 864e5;
+  if (k && !good) write("localStorage", KEEP_KEY, null);
+  return good ? {...k, items:(k.items || []).filter(x => x && x.q > 0)} : null;
+}
+let kept = loadKept(), missed = [];
+function setKept(k){ kept = k; write("localStorage", KEEP_KEY, k); renderAgain(); }
+function remember(o){ if (o.form.keep) setKept({at:Date.now(), form:{...o.form, notes:""}, items:o.items.map(({id,q,n})=>({id,q,n})), sizes:{...sizes}}); }
+function againHTML(full){
+  const list = kept && !pending && !Object.keys(cart).length ? kept.items.map(x => ({...x, now:findItem(x.id)})) : [];
+  return !list.some(x => x.now && isOn(x.now)) ? "" : `<div class="again" role="group" aria-label="طلبك السابق"><div><b>تطلب مثل المرة السابقة؟</b>${full ? `<p>${list.map(x => esc((x.now || x).n) + (x.q>1 ? ` <span class="num">× ${nf.format(x.q)}</span>` : "")).join("، ")}</p>` : ""}</div><button class="btn btn-primary" type="button" data-again>أضفه إلى السلة</button></div>`;
+}
+/* في أول الصفحة سطر واحد لا يذكر ما اشتراه الزبون، فقد يرى الشاشة غيره. والتفصيل وزر المحو في السلة */
+function renderAgain(){
+  $("again").innerHTML = againHTML();
+  $("keptNote").hidden = !kept; $("keep-hint").hidden = !!kept;
+}
+function orderAgain(){
+  missed = [];
+  for (const x of kept.items){ const now = findItem(x.id); if (now && isOn(now)) cart[x.id] = Math.min(x.q, MAX_QTY); else missed.push((now || x).n); }
+  sizes = {...sizes, ...kept.sizes}; saveSizes(); cartChanged();
+  if (nav.view === "cart") $("cartTitle").focus({preventScroll:true}); else openDrawer("cart");
+}
+const setKeep = keep => { if (pending && !!pending.form.keep !== keep) setPending({...pending, form:{...pending.form, keep}}); };
+function forget(){
+  setKept(null); setKeep(false); $("orderForm").reset(); syncCity(); write("sessionStorage", FORM_KEY, null); renderCart();
+  toast("مُحيت بياناتك وطلبك السابق من هذا الجهاز"); $("cartTitle").focus({preventScroll:true});
+}
 /* يزيل من السلة ما توقف بيعه، ويُخبر به الزبون في السلة بدل أن يختفي بصمت */
 function prune(){
   const off = Object.keys(cart).filter(id => !isOn(findItem(id)));
@@ -1172,39 +1566,29 @@ function prune(){
 const waUrl = text => `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(text)}`;
 const expiryLabel = exp => exp ? `<span class="expiry num">صالح حتى ${expText(exp)}</span>` : "";
 const buyButton = (x, label) => isOn(x)
-  ? `<button class="add" type="button" data-add="${x.id}">${label}<span class="sr-only">: ${x.n}</span></button>`
-  : `<a class="add add-off" href="${waUrl(`السلام عليكم، متى يتوفر: ${x.n}؟`)}" target="_blank" rel="noopener">اسأل عن توفره<span class="sr-only">: ${x.n}</span></a>`;
+  ? `<button class="add" type="button" data-add="${x.id}">${label}<span class="sr-only">: ${esc(x.n)}</span></button>`
+  : `<a class="add add-off" href="${waUrl(`السلام عليكم، متى يتوفر: ${x.n}؟`)}" target="_blank" rel="noopener">اسأل عن توفره<span class="sr-only">: ${esc(x.n)}</span></a>`;
 function renderFilters(){
   $("filters").innerHTML = CATS.map(c=>`<button class="filter" type="button" data-c="${c.id}" aria-pressed="${c.id===nav.cat}"><span class="f-ill c-${c.id}">${ILL[CAT_ILL[c.id]]}</span><span class="f-n">${c.n}</span></button>`).join("");
 }
 /* ===== البحث =====
    يجد المنتج بالاسم الذي يعرفه به الزبون: فصيحًا أو عاميًّا، مفردًا أو جمعًا، وإن أخطأ في حرف. */
-const norm = t => latinDigits(t).toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/[ىئ]/g,"ي").replace(/ؤ/g,"و");
-const wordsOf = t => norm(t).replace(/(\d)(?=[^\d\s])/g,"$1 ").split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-const cut = (w, re) => { const x = w.replace(re,""); return x.length > 2 ? x : w; };
-const plain = w => cut(w, /^(وال|بال|كال|لل|ال)/);                 // «للحساس» و«الحساس»: حساس
 const ENDS = /(ات|ين|ون|يه|ه|ي)$/;
 const root = w => cut(cut(plain(w), ENDS), ENDS);                    // «لاصقات» و«لاصقة»: لاصق
-/* هل تختلف الكلمتان بحرف واحد، ناقص أو زائد أو مبدل أو مقدَّم؟ */
-function near(a, b){
-  if (a[0] !== b[0] || Math.min(a.length, b.length) < 4 || Math.abs(a.length - b.length) > 1) return false;
-  let i = 0; while (i < a.length && a[i] === b[i]) i++;
-  const x = a.slice(i), y = b.slice(i);
-  return x.slice(1) === y.slice(1) || x === y.slice(1) || x.slice(1) === y || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2));
-}
 const STOPS = wordsOf(STOP), WEAKS = wordsOf(WEAK).map(root);
 const GROUPS = SYNONYMS.map(g => g.map(norm)), ROOTS = GROUPS.map(g => g.map(root));
 const PHRASES = GROUPS.flatMap(g => g.filter(w => w.includes(" ")).map(w => ({words: w.split(" ").map(plain), to: g[0]})));
 const word = (w, score, typed) => ({w, p:plain(w), r:root(w), start:w.replace(/^(وال|بال|ال)(?=.)/,""), score, typed});
 /* الحقول التي يُبحث فيها ووزن كل منها. وما ينفيه الوصف («لا تبرّد كالثلاجة») لا يُبحث به */
 const said = s => s.replace(/(^|\s)و?(لا|ليس)\s[^.،]*/g, " ");
-const INDEX = [...PRODUCTS, ...BUNDLES].map(x => {
+const buildIndex = () => [...PRODUCTS, ...BUNDLES].map(x => {
   const text = (t, score) => wordsOf(t).flatMap(w => [w, cut(w, /^[ولبفك]/)]).map(w => word(w, score));   // «لأقلام»: أقلام
   const keys = (t, score) => wordsOf(t || "").map(w => word(w, score));
   return {x, words: x.items
     ? [...text(x.n,10), ...text(x.d,4), ...x.items.flatMap(([id]) => text(findItem(id).n, 3))]
-    : [...text(x.n,10), ...keys(x.k,8), ...text(said(x.s),4), ...keys(CATS.find(c=>c.id===x.c).k,3)]};
+    : [...text(x.n,10), ...keys(x.k,8), ...text(said(x.s),4), ...x.facts.filter(([n]) => /علام|طراز|شرك|ناسب/.test(n)).flatMap(([,v]) => keys(v,8)), ...keys(CATS.find(c=>c.id===x.c).k,3)]};
 });
+let INDEX = buildIndex();
 const CAT_WORDS = CATS.slice(1).map(c => ({id:c.id, words: wordsOf(c.n).map(w => word(w, 3))}));
 /* درجات المطابقة من الأدق إلى الأبعد، ولا نلجأ إلى درجة إلا إذا لم تجد ما قبلها شيئًا */
 const LEVELS = [
@@ -1256,7 +1640,14 @@ function listTitle(){
   if (nav.all) return "كل المنتجات";
   return {pop:"مختاراتنا", low:"الأقل سعرًا", high:"الأعلى سعرًا"}[sort];
 }
-const art = x => partsOf(x).map(p => ILL[p.id] || ICONS[p.i]).join("");
+/* صورة المنتج الحقيقية إن كُتب اسمها في products.txt، وإلا فرسمه. وإن لم تصل الصورة عاد الرسم مكانها */
+const drawing = p => ILL[p.id] || ICONS[p.i];
+const pic = (p, alt = "") => p.img ? `<img class="photo" data-pic="${p.id}" src="assets/products/${p.img}" alt="${esc(alt)}" loading="lazy" decoding="async">` : drawing(p);
+document.addEventListener("error", e => {
+  const p = e.target.dataset && e.target.dataset.pic && findItem(e.target.dataset.pic);
+  if (p){ if (p.img) p.lost = p.img; p.img = ""; e.target.outerHTML = drawing(p); }
+}, true);
+const art = (x, alt) => partsOf(x).map(p => pic(p, alt && p.n)).join("");
 const tint = x => x.items ? "all" : x.c;
 const freeTag = x => isOn(x) && x.p >= FREE_FROM ? `<span class="stock">توصيله مجاني</span>` : "";
 const cartTag = x => `<span class="in-cart num" data-in="${x.id}" hidden></span>`; // يملؤها markCart
@@ -1264,9 +1655,9 @@ const cardHTML = x => `
     <article class="product${isOn(x)?"":" off"}">
       <div class="thumb c-${tint(x)}${x.items ? " multi" : ""}">${art(x)}${cartTag(x)}</div>
       <span class="p-cat">${x.items ? "باقة" : catName(x.c)}</span>
-      <h3><a href="#p-${x.id}" data-item="${x.id}">${x.n}</a></h3>
-      <p class="p-spec">${x.s || x.d}</p>
-      ${isOn(x) ? (x.st==="back"?`<span class="stock">متوفر من جديد</span>`:"") + expiryLabel(x.exp) + freeTag(x) : `<span class="stock-off">${x.items ? "غير متوفرة الآن" : "غير متوفر الآن"}</span>`}
+      <h3><a href="#p-${x.id}" data-item="${x.id}">${esc(x.n)}</a></h3>
+      ${about(x) ? `<p class="p-spec">${esc(about(x))}</p>` : ""}
+      ${isOn(x) ? (x.st ? `<span class="stock">${esc(x.st)}</span>` : "") + expiryLabel(x.exp) + freeTag(x) : `<span class="stock-off">${x.items ? "غير متوفرة الآن" : "غير متوفر الآن"}</span>`}
       <div class="p-foot">
         <span class="price num">${money(x.p)}${x.o?`<s>${money(x.o)}</s>`:""}</span>
         ${buyButton(x, x.items ? "أضف الباقة" : "أضف إلى السلة")}
@@ -1300,7 +1691,7 @@ function renderGrid(){
 }
 
 /* ===== صفحة المنتج: تفاصيله وما يلزم معرفته قبل طلبه، ولها رابط خاص (#p-رقمه) ===== */
-const sizeFields = x => sizedIn(x).map(p => `<label class="size"><span>${sizeLabel(x,p)}</span><select data-size="${p.id}"><option value="">${NO_SIZE}</option>${p.sizes.of.map(v=>`<option${v===sizeOf(p)?" selected":""}>${v}</option>`).join("")}</select></label>`).join("");
+const sizeFields = x => sizedIn(x).map(p => `<label class="size"><span>${esc(sizeLabel(x,p))}</span><select data-size="${p.id}"><option value="">${NO_SIZE}</option>${p.sizes.of.map(v=>`<option${v===sizeOf(p)?" selected":""}>${esc(v)}</option>`).join("")}</select></label>`).join("");
 const fitBoxes = items => [...new Set(items.flatMap(partsOf).map(p=>p.fit).filter(Boolean))].map(k => {
   const f = FIT[k], names = items.filter(x => partsOf(x).some(p=>p.fit===k)).map(x=>x.n).join("، ");
   return f.own && (inCart(f.own) || items.flatMap(partsOf).some(p=>p.id===f.own)) ? "" : `<div class="ask"><p>${f.warn}</p><a href="${waUrl(`السلام عليكم، عندي سؤال عن: ${names}. ${f.msg}`)}" target="_blank" rel="noopener">${f.ask}</a></div>`;
@@ -1309,39 +1700,47 @@ const fitBoxes = items => [...new Set(items.flatMap(partsOf).map(p=>p.fit).filte
 const needed = items => [...new Set(items.flatMap(partsOf).flatMap(p=>p.with||[]))].map(findItem)
   .filter(p => isOn(p) && !inCart(p.id) && !items.some(x => partsOf(x).includes(p))).slice(0,2);
 const neededHTML = items => { const list = needed(items); return !list.length ? "" : `<div class="more"><h3>قد تحتاج أيضًا</h3>${list.map(p=>`
-    <div class="m-row"><span class="l-ill c-${tint(p)}">${art(p)}</span><span>${p.n}<b class="num">${money(p.p)}</b></span><button class="btn btn-quiet" type="button" data-add="${p.id}">أضف<span class="sr-only">: ${p.n}</span></button></div>`).join("")}</div>`; };
+    <div class="m-row"><span class="l-ill c-${tint(p)}">${art(p)}</span><span>${esc(p.n)}<b class="num">${money(p.p)}</b></span><button class="btn btn-quiet" type="button" data-add="${p.id}">أضف<span class="sr-only">: ${esc(p.n)}</span></button></div>`).join("")}</div>`; };
 function renderItem(){
   const x = findItem(nav.item), on = isOn(x), city = $("city").value, z = zoneOf(city), note = !x.items && CATS.find(c=>c.id===x.c).note;
   const worth = x.items && on ? bundleWorth(x) : 0, guide = x.guide && $("guide-" + x.guide);
   $("cartTitle").textContent = x.n;
   $("itemView").innerHTML = `
-    <div class="i-ill c-${tint(x)}${x.items ? " multi" : ""}">${art(x)}</div>
-    <p>${x.s || x.d}</p>
-    ${x.items ? `<ul class="i-parts">${x.items.map(([id,q])=>{ const p=findItem(id); return `<li><span>${p.n}${on && p.exp ? `<small class="num">صالح حتى ${expText(p.exp)}</small>` : ""}</span><span class="num">× ${nf.format(q)}</span></li>`; }).join("")}</ul>` : ""}
+    <div class="i-ill c-${tint(x)}${x.items ? " multi" : ""}">${art(x, true)}</div>
+    ${about(x) ? `<p>${esc(about(x))}</p>` : ""}
+    ${x.items ? `<ul class="i-parts">${x.items.map(([id,q])=>{ const p=findItem(id); return `<li><span>${esc(p.n)}${on && p.exp ? `<small class="num">صالح حتى ${expText(p.exp)}</small>` : ""}</span><span class="num">× ${nf.format(q)}</span></li>`; }).join("")}</ul>` : ""}
     ${on ? expiryLabel(x.exp) : `<span class="stock-off">${x.items ? "غير متوفرة الآن" : "غير متوفر الآن"}</span>`}
     ${note ? `<p class="hint">${note}</p>` : ""}
     ${fitBoxes([x])}
     ${sizeFields(x)}
-    <dl class="i-facts"><dt>${z ? `التوصيل إلى ${city}` : "التوصيل"}</dt><dd class="num">${on && x.p >= FREE_FROM ? `مجاني${z && z.fee !== null ? `، ${z.eta}` : ""}` : shipInfo(city)}</dd>
+    <dl class="i-facts">${x.facts.filter(([,v]) => v).map(([n,v]) => `<dt>${esc(n)}</dt><dd>${esc(v)}</dd>`).join("")}<dt>${z ? `التوصيل إلى ${esc(city)}` : "التوصيل"}</dt><dd class="num">${esc(on && x.p >= FREE_FROM ? `مجاني${z && z.fee !== null ? `، ${z.eta}` : ""}` : shipInfo(city))}</dd>
       <dt>الدفع</dt><dd>نقدًا عند الاستلام، أو بتحويل مصرفي</dd></dl>
     <div id="itemMore">${neededHTML([x])}</div>
-    <p class="i-links">${guide ? `<a href="#${guide.id}" data-guide="${guide.id}">${guide.querySelector("h3").textContent}</a>` : ""}<a href="${waUrl(`السلام عليكم، عندي سؤال عن: ${x.n}`)}" target="_blank" rel="noopener">اسألنا عن ${x.items ? "هذه الباقة" : "هذا المنتج"}</a></p>
+    <p class="i-links">${guide ? `<a href="#${guide.id}" data-guide="${guide.id}">${guide.querySelector("h3").textContent}</a>` : ""}<a href="${waUrl(`السلام عليكم، عندي سؤال عن: ${x.n}`)}" target="_blank" rel="noopener">اسألنا عن ${x.items ? "هذه الباقة" : "هذا المنتج"}</a><button type="button" data-share>أرسل الرابط لغيرك</button></p>
     <div class="d-bar"><div><span class="price num">${money(x.p)}${worth > x.p ? `<s>${money(worth)}</s>` : ""}</span>${cartTag(x)}</div>${buyButton(x, x.items ? "أضف الباقة" : "أضف إلى السلة")}</div>`;
   markCart();
 }
 
+/* رابط المنتج صفحة صغيرة باسمه وصورته (p/رقمه.html): تظهر معاينته حين يُرسل في واتساب أو فيسبوك، ثم تفتحه في المتجر */
+async function shareItem(){
+  const x = findItem(nav.item), url = new URL(PAGES.has(x.id) ? `p/${x.id}.html` : `#p-${x.id}`, CATALOG.url || location.href).href;
+  if (navigator.share) try { return await navigator.share({title:x.n, text:x.n, url}); } catch(e){ if (e.name === "AbortError") return; }
+  try { await navigator.clipboard.writeText(url); toast("نُسخ الرابط، ألصقه حيث تريد"); } catch(e){ prompt("انسخ الرابط:", url); }
+}
+
 /* ===== السلة والمجاميع ===== */
 /* رسوم التوصيل ومدته بحسب المدينة، تظهر في أول الصفحة */
+const feeText = fee => fee ? money(fee) : "مجاني";
 function shipInfo(city){
   const z = zoneOf(city), fees = ZONES.map(z=>z.fee).filter(f=>f!==null), free = `ومجاني للطلبات من ${money(FREE_FROM)}`;
-  if (!city) return `من ${nf.format(Math.min(...fees))} إلى ${money(Math.max(...fees))} حسب المدينة، ${free}`;
-  return z && z.fee !== null ? `${money(z.fee)}، ${z.eta}، ${free}` : "نحدد الرسوم والمدة معك حين نتصل بك";
+  if (!city && fees.length) return `من ${nf.format(Math.min(...fees))} إلى ${money(Math.max(...fees))} حسب المدينة، ${free}`;
+  return z && z.fee !== null ? `${feeText(z.fee)}، ${z.eta}${z.fee ? `، ${free}` : ""}` : "نحدد الرسوم والمدة معك حين نتصل بك";
 }
 function shipping(sub){ // fee: null إن لم تُعرف الرسوم بعد
   if (sub >= FREE_FROM) return {fee:0, label:"مجاني"};
   const city = $("city").value, z = zoneOf(city);
   if (!city) return {fee:null, label:"اختر المدينة"};
-  return z && z.fee !== null ? {fee:z.fee, label:money(z.fee)} : {fee:null, label:"نحدده معك عند الاتصال"};
+  return z && z.fee !== null ? {fee:z.fee, label:feeText(z.fee)} : {fee:null, label:"نحدده معك عند الاتصال"};
 }
 function totals(){
   let sub=0, n=0;
@@ -1350,6 +1749,7 @@ function totals(){
   return {sub, n, ship:s.fee, label:s.label, total:sub+(s.fee||0)};
 }
 const totalText = o => o.ship===null ? `${money(o.total)} + التوصيل` : money(o.total);
+const FORGET = `<p class="hint">بياناتك وطلبك السابق محفوظة في هذا الجهاز. <button class="link" type="button" data-forget>امحُها</button></p>`;
 function renderCart(){
   const t = totals();
   $("count").textContent = $("tabCount").textContent = nf.format(t.n);
@@ -1361,19 +1761,20 @@ function renderCart(){
     const p = findItem(id);
     const dates = p.items ? p.items.map(([i])=>findItem(i)).filter(x=>x.exp).map(x=>`${x.n}: صالح حتى ${expText(x.exp)}`) : p.exp ? [`صالح حتى ${expText(p.exp)}`] : [];
     return `<div class="line">
-      <span class="l-ill c-${tint(p)}">${p.items ? ILL[p.items[0][0]] : art(p)}</span>
-      <b>${p.n}</b><span class="num">${money(p.p*q)}</span>
-      ${q>1 || dates.length ? `<div class="line-info num">${[q>1 ? `${q} × ${money(p.p)}` : "", ...dates].filter(Boolean).map(x=>`<span>${x}</span>`).join("")}</div>` : ""}
+      <span class="l-ill c-${tint(p)}">${pic(partsOf(p)[0])}</span>
+      <b>${esc(p.n)}</b><span class="num">${money(p.p*q)}</span>
+      ${q>1 || dates.length ? `<div class="line-info num">${[q>1 ? `${q} × ${money(p.p)}` : "", ...dates].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join("")}</div>` : ""}
       ${sizeFields(p)}
-      <div class="qty"><button type="button" data-dec="${id}" aria-label="إنقاص كمية ${p.n}، العدد ${nf.format(q)}">−</button><span class="num" aria-label="الكمية">${nf.format(q)}</span><button type="button" data-inc="${id}" aria-label="زيادة كمية ${p.n}، العدد ${nf.format(q)}" ${q>=MAX_QTY?"disabled":""}>+</button></div>
-      <button class="remove" type="button" data-rm="${id}">حذف<span class="sr-only">: ${p.n}</span></button>
+      <div class="qty"><button type="button" data-dec="${id}" aria-label="إنقاص كمية ${esc(p.n)}، العدد ${nf.format(q)}">−</button><span class="num" aria-label="الكمية">${nf.format(q)}</span><button type="button" data-inc="${id}" aria-label="زيادة كمية ${esc(p.n)}، العدد ${nf.format(q)}" ${q>=MAX_QTY?"disabled":""}>+</button></div>
+      <button class="remove" type="button" data-rm="${id}">حذف<span class="sr-only">: ${esc(p.n)}</span></button>
     </div>`;}).join("");
   const ask = pending && pending.opened ? `<div class="ask" role="group" aria-labelledby="askTitle">
       <b id="askTitle">هل أرسلت الطلب <bdi dir="ltr">${esc(pending.no)}</bdi> من واتساب؟</b>
       <p>فتحت واتساب بهذا الطلب، ولا نعرف هل ضغطت زر الإرسال هناك.</p>
       <div class="row"><button class="btn btn-primary" type="button" data-ask="yes">نعم، أرسلته</button><button class="btn btn-quiet" type="button" data-ask="no">لا، لم أرسله</button></div></div>` : "";
-  const dropped = gone.length ? `<p class="ask">أزلنا من سلتك ما توقف بيعه: ${gone.join("، ")}.</p>` : "";
-  $("lines").innerHTML = ask + dropped + (lines ? lines + fitBoxes(items) + neededHTML(items) : `<p class="empty">السلة فارغة. أضف منتجًا من القائمة لتبدأ طلبك.</p>`);
+  const dropped = (gone.length ? `<p class="ask">أزلنا من سلتك ما توقف بيعه: ${esc(gone.join("، "))}.</p>` : "")
+    + (missed.length ? `<p class="ask">لم نضف من طلبك السابق ما توقف بيعه: ${esc(missed.join("، "))}.</p>` : "");
+  $("lines").innerHTML = ask + dropped + (lines ? lines + fitBoxes(items) + neededHTML(items) : `<p class="empty">السلة فارغة. أضف منتجًا من القائمة لتبدأ طلبك.</p>${againHTML(true)}${kept ? FORGET : ""}`);
   $("free").hidden = $("totals").hidden = $("orderForm").hidden = $("submitBar").hidden = t.n===0;
   $("sub").textContent = money(t.sub);
   $("ship").textContent = t.label;
@@ -1394,14 +1795,17 @@ function cartChanged(){
 }
 
 let toastTimer, toastAct = null, undoing = false;
+/* الإشعار فوق الشريط السفلي للنافذة المفتوحة أيًا كان ارتفاعه، فلا يغطي زر الشراء */
+function placeToast(){
+  const bar = [...document.querySelectorAll("#drawer.open .d-bar")].find(b=>b.offsetParent && getComputedStyle(b).position === "sticky");
+  $("toast").style.setProperty("--bar", bar ? innerHeight - bar.getBoundingClientRect().top + "px" : "");
+}
 /* act: ما يفعله زر الإشعار، ويُسمّى «تراجع» إلا إذا سُمّي غير ذلك */
 function toast(msg, act, label){
   if (act !== undoRemove) removedBatch = [];
   toastAct = act || null; undoing = !!act && !label;
   $("toastMsg").textContent = msg; $("toastBtn").textContent = label || "تراجع"; $("toastBtn").hidden = !act; $("toast").hidden = false;
-  // وفي النافذة المفتوحة يظهر فوق شريطها السفلي أيًا كان ارتفاعه
-  const bar = [...document.querySelectorAll("#drawer.open .d-bar")].find(b=>b.offsetParent && getComputedStyle(b).position === "sticky");
-  $("toast").style.setProperty("--bar", bar ? innerHeight - bar.getBoundingClientRect().top + "px" : "");
+  placeToast(); requestAnimationFrame(placeToast); // مرة أخرى بعد الرسم: قد يقصر ما فوق الشريط بالإضافة نفسها فيرتفع
   clearTimeout(toastTimer); toastTimer = setTimeout(()=>{ $("toast").hidden = true; toastAct = null; undoing = false; removedBatch = []; }, act?5000:2400);
 }
 function undoRemove(){ for (const [id,q] of removedBatch) cart[id] = q; removedBatch = []; cartChanged(); }
@@ -1459,6 +1863,7 @@ function applyNav(){
   setDrawer(nav.view);
 }
 let lastFocus = null, shown = null;
+const TITLE = document.title;
 function setDrawer(view){
   const d = $("drawer"), open = !!view, was = d.classList.contains("open"), moved = open && was && view !== shown;
   if (open){
@@ -1466,18 +1871,18 @@ function setDrawer(view){
     $("closeCart").setAttribute("aria-label", view === "item" ? "إغلاق التفاصيل" : "إغلاق السلة");
     if (view === "review") renderReview(); else if (view === "item") renderItem(); else { $("cartTitle").textContent = "السلة"; renderCart(); }
   }
-  document.title = view === "item" ? `${findItem(nav.item).n} | السكري الليبي` : "السكري الليبي";
+  document.title = view === "item" ? `${findItem(nav.item).n} | السكري الليبي` : TITLE;
   shown = view;
   if (!undoing) $("toast").hidden = true; // إشعار «أُضيف إلى السلة» لا يغطي عنوانها
   if (moved || !was) $("itemView").scrollTop = $("cartView").scrollTop = $("doneView").scrollTop = 0;
   if (moved) $("cartTitle").focus({preventScroll:true});
-  if (open === was) return;
-  d.classList.toggle("open", open); d.toggleAttribute("inert", !open); $("scrim").hidden = !open;
+  if (open === was) return placeToast();
+  d.classList.toggle("open", open); placeToast(); d.toggleAttribute("inert", !open); $("scrim").hidden = !open;
   document.querySelectorAll(".skip, header, main, footer, .tabbar").forEach(el=>el.toggleAttribute("inert", open));
   document.body.classList.toggle("drawer-open", open);
   document.body.style.overflow = open ? "hidden" : "";
   if (open){ lastFocus = document.activeElement; $("closeCart").focus(); return; }
-  gone = [];
+  gone = []; missed = [];
   // نعيد التركيز إلى الزر الذي فتحها، أو إلى زر السلة إن اختفى ذلك الزر (كتنبيه الطلب بعد تأكيده)
   if (lastFocus) [lastFocus, $("openCart"), $("tabCart")].find(b => b.getClientRects().length)?.focus({preventScroll:true});
 }
@@ -1535,6 +1940,7 @@ $("grid").addEventListener("click", e=>{
 });
 $("itemView").addEventListener("click", e=>{
   const g=e.target.closest("[data-guide]"), b=e.target.closest("[data-add]");
+  if (e.target.closest("[data-share]")) shareItem();
   if (g){ e.preventDefault(); closeDrawer(()=>openGuide(g.dataset.guide)); }
   if (b){
     addToCart(b.dataset.add); // وما أُضيف من الاقتراحات يغيب عنها
@@ -1553,6 +1959,7 @@ $("drawer").addEventListener("change", e=>{
 ["grid","bundleList"].forEach(id=>$(id).addEventListener("click", onAdd));
 $("lines").addEventListener("click", e=>{
   const t=e.target.closest("button"); if(!t) return;
+  if ("again" in t.dataset){ orderAgain(); return; }
   if (t.dataset.ask === "yes"){ confirmSent(); $("cartTitle").focus({preventScroll:true}); return; }
   if (t.dataset.ask === "no"){
     if (!Object.keys(cart).length) cart = sanitizeCart(Object.fromEntries(pending.items.map(x=>[x.id, x.q])));
@@ -1570,6 +1977,8 @@ $("lines").addEventListener("click", e=>{
   const line = k => $("lines").querySelector(`[data-${k}="${id}"]:not(:disabled)`);
   (line(kind === "add" ? "inc" : kind) || line("dec") || $("cartTitle")).focus({preventScroll:true});
 });
+$("again").addEventListener("click", e=>{ if (e.target.closest("[data-again]")) orderAgain(); });
+$("cartView").addEventListener("click", e=>{ if (e.target.closest("[data-forget]")) forget(); });
 $("toastBtn").addEventListener("click", ()=>{ const act = toastAct; toastAct = null; undoing = false; $("toast").hidden = true; clearTimeout(toastTimer); if (act) act(); });
 $("openCart").addEventListener("click", ()=>openDrawer("cart"));
 $("tabCart").addEventListener("click", ()=>openDrawer("cart"));
@@ -1579,23 +1988,31 @@ $("scrim").addEventListener("click", closeDrawer);
 document.addEventListener("keydown", e=>{ if(e.key==="Escape" && nav.view) closeDrawer(); });
 /* المتجر مفتوح في تبويب آخر: نأخذ منه السلة والطلب بدل أن يمحو أحدهما ما في الآخر */
 window.addEventListener("storage", e=>{
-  if (![CART_KEY, SIZE_KEY, ORDER_KEY].includes(e.key)) return;
-  cart = sanitizeCart(read("localStorage", CART_KEY)); sizes = loadSizes(); pending = loadOrder();
+  if (![CART_KEY, SIZE_KEY, ORDER_KEY, KEEP_KEY].includes(e.key)) return;
+  cart = sanitizeCart(read("localStorage", CART_KEY)); sizes = loadSizes(); pending = loadOrder(); kept = loadKept();
   renderCart(); renderPending();
   if (nav.view === "review" && !inSync()) go({view:"cart"}, true);
 });
 
 /* ===== نموذج الطلب ===== */
 const FIELDS = ["name","phone","city","cityOther","addr","notes"];
-const readForm = () => ({...Object.fromEntries(FIELDS.map(id=>[id, $(id).value])), pay: document.querySelector('input[name="pay"]:checked').value});
+const readForm = () => ({...Object.fromEntries(FIELDS.map(id=>[id, $(id).value])), keep: $("keep").checked, pay: document.querySelector('input[name="pay"]:checked').value});
 function fillForm(f){
   if (!f) return;
   FIELDS.forEach(id=>{ if (typeof f[id] === "string") $(id).value = f[id]; });
   document.querySelectorAll('input[name="pay"]').forEach(r=>{ if (r.value === f.pay) r.checked = true; });
+  $("keep").checked = !!f.keep;
 }
 function syncCity(){
   $("otherField").hidden = $("city").value !== OTHER_CITY;
   $("shipCity").value = $("city").value; $("shipInfo").textContent = shipInfo($("city").value);
+}
+/* قائمتا المدن من مناطق التوصيل. وتبقى المدينة المختارة كما هي إن رُسمتا من جديد */
+function fillCities(){
+  const city = $("city").value, options = ZONES.map(z=>`<optgroup label="${esc(z.n)}">${z.cities.map(c=>`<option>${esc(c)}</option>`).join("")}</optgroup>`).join("");
+  $("city").innerHTML = `<option value="">اختر المدينة</option>${options}<option value="${OTHER_CITY}">مدينة غير مذكورة، سأكتبها</option>`;
+  $("shipCity").innerHTML = `<option value="">اختر مدينتك</option>${options}<option value="${OTHER_CITY}">مدينة غير مذكورة</option>`;
+  if (city === OTHER_CITY || zoneOf(city)) $("city").value = city;
 }
 /* المدينة المختارة في أول الصفحة هي نفسها في نموذج الطلب */
 $("shipCity").addEventListener("change", e=>{ $("city").value = e.target.value; setErr("city",""); syncCity(); renderCart(); write("sessionStorage", FORM_KEY, readForm()); });
@@ -1608,6 +2025,10 @@ function setErr(id, msg){
   if (e.target.id === "phone") checkPhone(type === "change");
   else if (e.target.getAttribute("aria-invalid")==="true") setErr(e.target.id, "");
   if (e.target.id === "city"){ syncCity(); renderCart(); }
+  if (e.target.id === "keep"){
+    setKeep(e.target.checked);
+    if (!e.target.checked && kept){ setKept(null); toast("مُحيت بياناتك وطلبك السابق من هذا الجهاز"); }
+  }
   write("sessionStorage", FORM_KEY, readForm());
 }));
 /* الرقم كما يُطلب داخل ليبيا (0912345678). نُبقي الأرقام وحدها، فتسقط المسافات
@@ -1652,7 +2073,6 @@ $("orderForm").addEventListener("submit", e=>{
 
 /* ===== الطلب: مراجعة، ثم واتساب، ثم سؤال الزبون هل أرسله ===== */
 const orderDate = at => { const d = new Date(at), p = n => String(n).padStart(2,"0"); return `${d.getFullYear()}/${p(d.getMonth()+1)}/${p(d.getDate())}`; };
-const esc = v => String(v).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const orderKey = o => JSON.stringify([o.items.map(x=>[x.id,x.q,x.p,x.size||""]), o.name, o.phone, o.city, o.addr, o.pay, o.notes]);
 function buildOrder(f, phone){
   const t = totals(), z = zoneOf(f.city);
@@ -1722,6 +2142,7 @@ function renderReview(){
   $("doneView").classList.toggle("asked", asked);
 }
 function renderPending(){
+  renderAgain();
   $("pending").hidden = !pending;
   if (!pending) return;
   $("pendingMsg").textContent = pending.opened ? "هل أرسلت طلبك من واتساب؟" : pending.rev>1 ? "تعديل طلبك لم يُرسل بعد." : "طلبك لم يُرسل بعد.";
@@ -1732,16 +2153,20 @@ function renderPending(){
 let undoSent = null;
 function confirmSent(){
   const order = pending, items = {...cart}, sized = {...sizes}, form = readForm();
+  remember(order);
   for (const x of order.items){ const left = (cart[x.id]||0) - x.q; if (left>0) cart[x.id] = left; else delete cart[x.id]; }
   sentOrder = order; setPending(null);
   for (const id in sizes) if (!inCart(id)) delete sizes[id];
   saveSizes();
-  $("orderForm").reset(); syncCity(); write("sessionStorage", FORM_KEY, null);
+  $("orderForm").reset(); fillForm(kept && kept.form); syncCity(); write("sessionStorage", FORM_KEY, null);
   undoSent = ()=>{ cart = {...cart, ...items}; sizes = sized; saveSizes(); setPending(order); fillForm(form); syncCity(); cartChanged(); if (nav.view === "review") renderReview(); };
   cartChanged();
   if (nav.view === "review") renderReview(); else toast("سجّلنا أنك أرسلت الطلب", undoSent);
 }
-$("waLink").addEventListener("click", ()=>{ if (pending) setPending({...pending, opened:true}); });
+$("waLink").addEventListener("click", ()=>{
+  if (!pending) return;
+  remember(pending); setPending({...pending, opened:true});
+});
 /* نسأل الزبون حين يعود من واتساب، لا قبل ذلك: حتى لا يتبدل الزر تحت إصبعه */
 function backFromWhatsApp(){ if (document.visibilityState === "visible" && pending && pending.opened){ if (nav.view === "review") renderReview(); else renderCart(); } }
 document.addEventListener("visibilitychange", backFromWhatsApp);
@@ -1761,14 +2186,14 @@ $("copy").addEventListener("click", ()=>{
 function renderStatic(){
   $("annc").textContent = `التوصيل إلى كل المدن الليبية، ومجاني للطلبات من ${money(FREE_FROM)} فأكثر`;
   $("shipInfo").textContent = shipInfo($("city").value);
-  $("zones").innerHTML = ZONES.map(z=>`<tr><td>${z.n}<div class="hint">${z.cities.slice(0,4).join("، ")}${z.cities.length>4?"، وغيرها":""}</div></td><td class="num">${z.fee===null ? "نحددها معك" : money(z.fee)}</td><td>${z.eta}</td></tr>`).join("");
+  $("zones").innerHTML = ZONES.map(z=>`<tr><td>${esc(z.n)}<div class="hint">${esc(z.cities.slice(0,4).join("، "))}${z.cities.length>4?"، وغيرها":""}</div></td><td class="num">${z.fee===null ? "نحددها معك" : feeText(z.fee)}</td><td>${esc(z.eta)}</td></tr>`).join("");
   $("bundleChipArt").innerHTML = ILL[11];
   $("bundleList").innerHTML = [...BUNDLES].sort((a,b)=> isOn(b)-isOn(a) || (b.top||0)-(a.top||0)).map(b=>{
     const worth = bundleWorth(b), on = isOn(b), less = on && worth > b.p;
     return `<article class="bundle${b.top && on?" feature":""}${on?"":" off"}">
-      <div class="b-ills c-${findItem(b.items[0][0]).c}">${b.items.map(([id])=>ILL[id]).join("")}${cartTag(b)}</div>
-      <div><h3>${b.n}</h3><p>${b.d}</p></div>
-      <ul>${b.items.map(([id,q])=>{ const p=findItem(id); return `<li><span>${p.n}${on && p.exp ? `<small class="num">صالح حتى ${expText(p.exp)}</small>` : ""}</span><span class="num">× ${nf.format(q)}</span></li>`; }).join("")}</ul>
+      <div class="b-ills c-${findItem(b.items[0][0]).c}">${art(b)}${cartTag(b)}</div>
+      <div><h3>${esc(b.n)}</h3><p>${esc(b.d)}</p></div>
+      <ul>${b.items.map(([id,q])=>{ const p=findItem(id); return `<li><span>${esc(p.n)}${on && p.exp ? `<small class="num">صالح حتى ${expText(p.exp)}</small>` : ""}</span><span class="num">× ${nf.format(q)}</span></li>`; }).join("")}</ul>
       ${on ? "" : `<span class="stock-off">غير متوفرة الآن</span>`}
       <div class="p-foot">
         <div><span class="price num">${money(b.p)}${less ? `<s>${money(worth)}</s>` : ""}</span>${less ? `<div class="saving num">توفّر ${money(worth-b.p)}</div>` : ""}${freeTag(b)}</div>
@@ -1780,13 +2205,71 @@ function renderStatic(){
   $("phone-hint").textContent = PHONE_RULE;
   $("footWa").innerHTML = `<a href="https://wa.me/${STORE_WHATSAPP}" target="_blank" rel="noopener">واتساب: ${phoneText(STORE_WHATSAPP)}</a>`;
   $("footCall").hidden = $("noWa").hidden = !STORE_PHONE;
-  if (STORE_PHONE){
-    const call = text => `<a href="tel:+${STORE_PHONE}">${text}${phoneText(STORE_PHONE)}</a>`;
-    $("footCall").innerHTML = $("noWaCall").innerHTML = call("اتصل بنا: ");
-    $("faqCall").innerHTML = ` وإن لم يكن عندك واتساب فاتصل بنا: ${call("")}`;
-  }
+  const call = text => STORE_PHONE ? `<a href="tel:+${STORE_PHONE}">${text}${phoneText(STORE_PHONE)}</a>` : "";
+  $("footCall").innerHTML = $("noWaCall").innerHTML = call("اتصل بنا: ");
+  $("faqCall").innerHTML = STORE_PHONE ? ` وإن لم يكن عندك واتساب فاتصل بنا: ${call("")}` : "";
   markCart();
 }
+/* ===== الملف نفسه قد يكون أحدث من نسخته في الصفحة =====
+   من غيّر سعرًا في products.txt ظهر سعره في المتجر وحده. ويعمل المتجر من لحظته الأولى بنسخة الصفحة، فلا ينتظر الملف. */
+let latest = BUILT, readAt = 0;
+async function refreshCatalog(){
+  readAt = Date.now();
+  const first = window.catalogFile; window.catalogFile = null; // طُلب في أول الصفحة
+  let text = ""; try { const r = await (first || fetch("products.txt", {cache:"no-cache"})); if (r.ok) text = await r.text(); } catch(e){}
+  if (!text || packed(text) === latest) return;
+  const was = CATALOG, names = Object.keys(cart).map(id => [id, findItem(id).n]); latest = packed(text);
+  try {
+    useCatalog(readCatalog(text, was));
+    gone.push(...names.filter(([id]) => !findItem(id)).map(([,n]) => n));
+    redraw();
+  } catch(e){ useCatalog(was); redraw(); }
+}
+function redraw(){
+  INDEX = buildIndex(); cart = sanitizeCart(cart); save(); prune(); kept = loadKept(); settle();
+  try { history.replaceState(nav, ""); } catch(e){}
+  fillCities(); syncCity(); renderStatic(); renderCart(); renderPending();
+  drawn = ""; applyNav();
+}
+/* هاتف بقي فيه المتجر مفتوحًا أيامًا: نقرأ الملف من جديد حين يعود إليه الزبون، فلا يرى سعرًا قديمًا */
+document.addEventListener("visibilitychange", ()=>{ if (document.visibilityState === "visible" && Date.now() - readAt > 36e5) refreshCatalog(); });
+
+/* ===== فحص الملف، لصاحب المتجر: رابط المتجر وفي آخره ‎#check ===== */
+/* الصورة التي تُرفع من الهاتف كما هي: قد يخطئ صاحبها في اسمها، وقد تكون ثقيلة، أو يكون فيها موقع تصويرها */
+async function checkPhotos(){
+  const all = await Promise.all([...PRODUCTS, ...BUNDLES].filter(x => x.img || x.lost).map(async x => {
+    const name = x.img || x.lost, who = `${x.n} (${name}): `, r = await fetch("assets/products/" + name).catch(()=>({}));
+    if (!r.ok) return who + "ليست في المجلد assets/products. راجع اسمها، والحروف الكبيرة والصغيرة فيه";
+    const data = await r.arrayBuffer(), mb = data.byteLength / 1e6;
+    return [mb > .3 && who + `حجمها ${mb.toFixed(1)} ميغابايت، فتتأخر على شبكة الهاتف`, /Exif\0\0|EXIF|eXIf/.test(new TextDecoder("latin1").decode(data)) && who + "فيها بيانات الكاميرا، وقد يكون منها مكان التصوير"];
+  }));
+  return all.flat().filter(Boolean);
+}
+async function showCheck(){
+  if ($("check")) $("check").remove();
+  const state = x => {
+    if (x.items){ const off = partsOf(x).filter(p=>!isOn(p)); return off.length ? `متوقفة لأن فيها: ${off.map(p=>p.n).join("، ")}` : "تُباع"; }
+    return x.off ? "متوقف: كتبت أنه غير متوفر" : !x.exp ? "يُباع" : `${isOn(x) ? "يُباع، ويتوقف في" : "متوقف منذ"} ${orderDate(stopDate(x))}`;
+  };
+  const lacks = x => [...x.facts.filter(([,v])=>!v).map(([n])=>n), ...(x.items || x.img || x.lost ? [] : ["الصورة"])].join("، ");
+  const {errors, notes, url} = CATALOG, row = e => `السطر ${e.line}، ${e.who}: ${e.msg}`, list = (title, rows) => rows.length ? `<div class="ask"><b>${title}</b><ul>${rows.slice(0,30).map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>` : "";
+  const site = !url ? ["رابط المتجر: لم تكتبه في الملف، فلا تظهر صورة المتجر حين ترسل رابطه"]
+    : location.protocol === "https:" && !location.href.startsWith(url) ? [`رابط المتجر: المكتوب في الملف ${url}، وفتحت المتجر الآن من رابط غيره`] : [];
+  if (latest !== BUILT) site.push("بُنيت الصفحة قبل آخر تعديل في الملف. المتجر يعمل بالجديد، أما محركات البحث ومعاينة الروابط فترى القديم إلى أن يُعاد البناء");
+  const el = document.createElement("section");
+  el.id = "check"; el.className = "wrap check"; el.setAttribute("aria-labelledby", "checkTitle");
+  el.innerHTML = `<h2 id="checkTitle" tabindex="-1">فحص ملف المتجر</h2>
+    <p>في المتجر الآن ${countAr(PRODUCTS.length,"product")} و${countAr(BUNDLES.length,"bundle")}. هذه الصفحة لك، ولا يصل إليها الزبون من المتجر.</p>
+    ${list("أصلح هذه السطور في products.txt. وإلى أن تصلحها يبقى ما فيها على حاله السابقة، ولا تظهر باقة فيها منتج محذوف:", errors.map(row)) || `<p class="stock">لا أخطاء في الملف.</p>`}
+    <div id="checkNotes"></div>
+    <div class="table-wrap"><table><thead><tr><th scope="col">المنتج</th><th scope="col">السعر</th><th scope="col">حاله</th></tr></thead>
+    <tbody>${[...PRODUCTS, ...BUNDLES].map(x=>`<tr><td class="num">${x.id}. ${esc(x.n)}${lacks(x) ? `<div class="hint">ينقصه: ${esc(lacks(x))}</div>` : ""}</td><td class="num">${money(x.p)}</td><td>${esc(state(x))}</td></tr>`).join("")}</tbody></table></div>`;
+  $("main").prepend(el); el.scrollIntoView(); $("checkTitle").focus({preventScroll:true});
+  const show = more => { $("checkNotes").innerHTML = list("راجع هذه، ولا توقف المتجر:", [...notes.map(row), ...site, ...more]); };
+  show([]); show(await checkPhotos());
+}
+window.addEventListener("hashchange", ()=>{ if (location.hash === "#check") refreshCatalog().then(showCheck); });
+
 /* حركة الواجهة: الشريط يدخل الجهاز، عدّ تنازلي كالجهاز الحقيقي، ثم القراءة. تُلغى مع تقليل الحركة، والصفحة كاملة بدونها.
    والجهاز مخفي على الجوال، فلا حركة له هناك */
 function introMotion(){
@@ -1817,10 +2300,7 @@ const fitHeader = () => document.documentElement.style.setProperty("--head", hea
 if (window.ResizeObserver) new ResizeObserver(fitHeader).observe(header);
 
 /* ===== البداية ===== */
-const cityOptions = ZONES.map(z=>`<optgroup label="${z.n}">${z.cities.map(c=>`<option>${c}</option>`).join("")}</optgroup>`).join("");
-$("city").innerHTML = `<option value="">اختر المدينة</option>${cityOptions}<option value="${OTHER_CITY}">مدينة غير مذكورة، سأكتبها</option>`;
-$("shipCity").innerHTML = `<option value="">اختر مدينتك</option>${cityOptions}<option value="${OTHER_CITY}">مدينة غير مذكورة</option>`;
-fillForm(read("sessionStorage", FORM_KEY) || (pending && pending.form)); syncCity();
+fillCities(); fillForm(read("sessionStorage", FORM_KEY) || (pending && pending.form) || (kept && kept.form)); syncCity();
 prune();
 const linked = !history.state && itemFromHash(); // جاء من رابط منتج: نضع المتجر تحته، فيعود إليه بزر الرجوع
 /* بعد إعادة التحميل، أو حين يغلق الهاتف الصفحة وهو في واتساب ثم يعيدها: نعود إلى الموضع نفسه */
@@ -1830,6 +2310,12 @@ if (nav.view === "cart" && !Object.keys(cart).length && !pending && !gone.length
 try { history.replaceState(nav, "", linked ? listUrl() : undefined); } catch(e){}
 renderStatic(); renderFilters(); renderCart(); renderPending(); applyNav(); fitHeader(); loadMotion();
 if (linked) go({view:"item", item:linked, depth:1});
+window.storeReady = true;
+refreshCatalog().then(()=>{
+  if (location.hash === "#check") showCheck();
+  const item = !nav.view && itemFromHash(); // رابط منتج أُضيف إلى الملف بعد آخر بناء
+  if (item){ try { history.replaceState(nav, "", listUrl()); } catch(e){} go({view:"item", item, depth:1}); }
+});
 </script>
 </body>
 </html>
