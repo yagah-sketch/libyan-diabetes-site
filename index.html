@@ -495,7 +495,7 @@ body.drawer-open:has(#doneView:not([hidden])) .toast{bottom:auto;top:calc(env(sa
 .again .btn{padding-inline:14px}
 /* فحص ملف المتجر، لصاحبه */
 .check{padding-block:24px;display:grid;gap:14px}
-.check h2:focus{outline:0}
+#cartTitle:focus,#checkTitle:focus{outline:0}
 .check ul{margin:0;padding-inline-start:20px;display:grid;gap:6px}
 .check td{vertical-align:top}
 .check td:first-child{white-space:normal}
@@ -543,7 +543,7 @@ p.pending:not([hidden]){display:block;margin:0;text-align:center;cursor:auto}
   .trust li{font-size:.875rem;gap:8px}
   .block{margin-top:48px}
   .wa{display:none}
-  .tabbar{position:fixed;inset:auto 0 0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 20px -12px rgba(8,12,18,.35);padding:4px max(6px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
+  .tabbar{position:fixed;inset:auto 0 0;z-index:30;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 20px -12px rgba(8,12,18,.35);padding:4px max(6px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
   .tabbar a,.tabbar button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-height:60px;padding:6px 0;border:0;background:none;color:var(--ink-2);font-size:min(.8125rem,4.4vw);line-height:1.3;text-decoration:none;cursor:pointer}
   .tabbar svg{width:24px;height:24px}
   .tabbar .count{position:absolute;top:2px;left:calc(50% + 6px)}
@@ -1368,6 +1368,7 @@ const SPEC = {
   "باقة": {"الاسم":["n",asText,1], "السعر":["p",asNumber,1], "تشمل":["items",asParts,1], "الوصف":["d",asText], "بارزة":["top",asChoice({"نعم":1,"لا":0})]}
 };
 const SPEC_KEYS = Object.fromEntries(Object.entries(SPEC).map(([kind, f]) => [kind, Object.fromEntries(Object.entries(f).map(([n, x]) => [fieldKey(n), x]))]));
+const tellError = e => e.line ? `السطر ${e.line}، ${e.who}: ${e.msg}` : e.msg;
 function readCatalog(text, base){
   const errors = [], notes = [], recs = [{kind:"المتجر", v:{}, facts:[]}];
   const nameOf = r => r.kind === "المتجر" ? "إعدادات المتجر" : r.kind === "منطقة" ? `منطقة «${r.id}»` : `${r.kind === "منتج" ? "المنتج" : "الباقة"} ${r.id}`;
@@ -1403,6 +1404,7 @@ function readCatalog(text, base){
   });
   for (const r of recs) if (!r.bad) for (const [n, [k,,must]] of Object.entries(SPEC[r.kind])) if (must && !(k in r.v)) say(r, r.line || 1, `ينقصه سطر «${n}»`);
   const of = kind => recs.filter(r => r.kind === kind), old = (list, id) => base && base[list].find(x => x.id === id);
+  if (text) for (const [kind, what] of [["منتج","أي منتج"], ["منطقة","أي منطقة توصيل"]]) if (!of(kind).length) errors.push({msg:`ليس في الملف ${what}`});
   /* السليم من الملف، والخاطئ (false) من النسخة السابقة. وما دام في الملف خطأ بقي ما غاب عنه، وبقي الترتيب، فقد يكون الخطأ هو الذي غيّبه */
   const merge = (list, rows) => {
     const all = new Map(rows.filter(Boolean).map(x => [x.id, x]));
@@ -1428,7 +1430,7 @@ function readCatalog(text, base){
   return {
     wa:v.wa || was.wa, tel:v.tel || (bad && was.tel) || "", free:v.free || was.free, stop:v.stop || was.stop, url:v.url || (bad && was.url) || "",
     zones: base && (!zones.length || zones.some(r => r.bad)) ? base.zones : zones.map(r => ({n:r.id, fee:null, ...r.v})),
-    ...(products.length || !base ? {products, bundles} : {products:base.products, bundles:base.bundles}), errors, notes
+    products, bundles, errors, notes
   };
 }
 const $ = id => document.getElementById(id);
@@ -1568,8 +1570,9 @@ const expiryLabel = exp => exp ? `<span class="expiry num">صالح حتى ${exp
 const buyButton = (x, label) => isOn(x)
   ? `<button class="add" type="button" data-add="${x.id}">${label}<span class="sr-only">: ${esc(x.n)}</span></button>`
   : `<a class="add add-off" href="${waUrl(`السلام عليكم، متى يتوفر: ${x.n}؟`)}" target="_blank" rel="noopener">اسأل عن توفره<span class="sr-only">: ${esc(x.n)}</span></a>`;
+const catsShown = () => CATS.filter(c => c.id==="all" || PRODUCTS.some(p=>p.c===c.id)); // قسم خلا من المنتجات لا يُعرض
 function renderFilters(){
-  $("filters").innerHTML = CATS.map(c=>`<button class="filter" type="button" data-c="${c.id}" aria-pressed="${c.id===nav.cat}"><span class="f-ill c-${c.id}">${ILL[CAT_ILL[c.id]]}</span><span class="f-n">${c.n}</span></button>`).join("");
+  $("filters").innerHTML = catsShown().map(c=>`<button class="filter" type="button" data-c="${c.id}" aria-pressed="${c.id===nav.cat}"><span class="f-ill c-${c.id}">${ILL[CAT_ILL[c.id]]}</span><span class="f-n">${c.n}</span></button>`).join("");
 }
 /* ===== البحث =====
    يجد المنتج بالاسم الذي يعرفه به الزبون: فصيحًا أو عاميًّا، مفردًا أو جمعًا، وإن أخطأ في حرف. */
@@ -1822,7 +1825,7 @@ function removeItem(id){
    depth: عدد خطواته، لنعود عنها كلها عند إغلاقه. */
 const HOME = {cat:"all", q:"", all:false, typed:false, view:null, item:null, depth:0};
 let nav = {...HOME}, sort = "pop", drawn = "", tracked = true;
-const catFromHash = () => { const m = location.hash.match(/^#cat-([a-z]+)$/); return m && CATS.some(c=>c.id===m[1]) ? m[1] : null; };
+const catFromHash = () => { const m = location.hash.match(/^#cat-([a-z]+)$/); return m && catsShown().some(c=>c.id===m[1]) ? m[1] : null; };
 const itemFromHash = () => { const m = location.hash.match(/^#p-(\d+)$/); return m && findItem(m[1]) ? +m[1] : null; };
 const listUrl = () => nav.cat !== "all" && !nav.q.trim() ? "#cat-" + nav.cat : location.pathname + location.search;
 function go(patch, replace){
@@ -1833,8 +1836,9 @@ function go(patch, replace){
 }
 /* تراجع عن آخر خطوة سجلناها، وإن كان السجل معطّلًا طبّقنا البديل مباشرة */
 const stepBack = instead => tracked ? history.back() : go(instead, true);
-/* لا نعرض مراجعة طلب انتهى أو تغيّرت سلته، ولا منتجًا حُذف من القائمة */
+/* لا نعرض مراجعة طلب انتهى أو تغيّرت سلته، ولا منتجًا حُذف من القائمة، ولا قسمًا خلا */
 const settle = () => {
+  if (!catsShown().some(c=>c.id===nav.cat)) nav = {...nav, cat:"all"};
   if (nav.view === "review" && !(pending ? inSync() : sentOrder)) nav = {...nav, view:"cart"};
   if (nav.view === "item" && !findItem(nav.item)) nav = {...nav, view:null, depth:0};
 };
@@ -1881,7 +1885,7 @@ function setDrawer(view){
   document.querySelectorAll(".skip, header, main, footer, .tabbar").forEach(el=>el.toggleAttribute("inert", open));
   document.body.classList.toggle("drawer-open", open);
   document.body.style.overflow = open ? "hidden" : "";
-  if (open){ lastFocus = document.activeElement; $("closeCart").focus(); return; }
+  if (open){ lastFocus = document.activeElement; $("cartTitle").focus({preventScroll:true}); return; }
   gone = []; missed = [];
   // نعيد التركيز إلى الزر الذي فتحها، أو إلى زر السلة إن اختفى ذلك الزر (كتنبيه الطلب بعد تأكيده)
   if (lastFocus) [lastFocus, $("openCart"), $("tabCart")].find(b => b.getClientRects().length)?.focus({preventScroll:true});
@@ -2188,6 +2192,7 @@ function renderStatic(){
   $("shipInfo").textContent = shipInfo($("city").value);
   $("zones").innerHTML = ZONES.map(z=>`<tr><td>${esc(z.n)}<div class="hint">${esc(z.cities.slice(0,4).join("، "))}${z.cities.length>4?"، وغيرها":""}</div></td><td class="num">${z.fee===null ? "نحددها معك" : feeText(z.fee)}</td><td>${esc(z.eta)}</td></tr>`).join("");
   $("bundleChipArt").innerHTML = ILL[11];
+  document.querySelectorAll('#bundles, a[href="#bundles"]').forEach(el=>{ (el.closest("li") || el).hidden = !BUNDLES.length; });
   $("bundleList").innerHTML = [...BUNDLES].sort((a,b)=> isOn(b)-isOn(a) || (b.top||0)-(a.top||0)).map(b=>{
     const worth = bundleWorth(b), on = isOn(b), less = on && worth > b.p;
     return `<article class="bundle${b.top && on?" feature":""}${on?"":" off"}">
@@ -2212,12 +2217,13 @@ function renderStatic(){
 }
 /* ===== الملف نفسه قد يكون أحدث من نسخته في الصفحة =====
    من غيّر سعرًا في products.txt ظهر سعره في المتجر وحده. ويعمل المتجر من لحظته الأولى بنسخة الصفحة، فلا ينتظر الملف. */
-let latest = BUILT, readAt = 0;
+let latest = BUILT, readAt = 0, unread = false;
 async function refreshCatalog(){
   readAt = Date.now();
   const first = window.catalogFile; window.catalogFile = null; // طُلب في أول الصفحة
   let text = ""; try { const r = await (first || fetch("products.txt", {cache:"no-cache"})); if (r.ok) text = await r.text(); } catch(e){}
-  if (!text || packed(text) === latest) return;
+  unread = !text.trim();
+  if (unread || packed(text) === latest) return;
   const was = CATALOG, names = Object.keys(cart).map(id => [id, findItem(id).n]); latest = packed(text);
   try {
     useCatalog(readCatalog(text, was));
@@ -2228,7 +2234,7 @@ async function refreshCatalog(){
 function redraw(){
   INDEX = buildIndex(); cart = sanitizeCart(cart); save(); prune(); kept = loadKept(); settle();
   try { history.replaceState(nav, ""); } catch(e){}
-  fillCities(); syncCity(); renderStatic(); renderCart(); renderPending();
+  fillCities(); syncCity(); renderStatic(); renderFilters(); renderCart(); renderPending();
   drawn = ""; applyNav();
 }
 /* هاتف بقي فيه المتجر مفتوحًا أيامًا: نقرأ الملف من جديد حين يعود إليه الزبون، فلا يرى سعرًا قديمًا */
@@ -2252,20 +2258,23 @@ async function showCheck(){
     return x.off ? "متوقف: كتبت أنه غير متوفر" : !x.exp ? "يُباع" : `${isOn(x) ? "يُباع، ويتوقف في" : "متوقف منذ"} ${orderDate(stopDate(x))}`;
   };
   const lacks = x => [...x.facts.filter(([,v])=>!v).map(([n])=>n), ...(x.items || x.img || x.lost ? [] : ["الصورة"])].join("، ");
-  const {errors, notes, url} = CATALOG, row = e => `السطر ${e.line}، ${e.who}: ${e.msg}`, list = (title, rows) => rows.length ? `<div class="ask"><b>${title}</b><ul>${rows.slice(0,30).map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>` : "";
+  const {errors, notes, url} = CATALOG, list = (title, rows) => rows.length ? `<div class="ask"><b>${title}</b><ul>${rows.slice(0,30).map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>` : "";
   const site = !url ? ["رابط المتجر: لم تكتبه في الملف، فلا تظهر صورة المتجر حين ترسل رابطه"]
     : location.protocol === "https:" && !location.href.startsWith(url) ? [`رابط المتجر: المكتوب في الملف ${url}، وفتحت المتجر الآن من رابط غيره`] : [];
+  const built = readCatalog(BUILT), dropped = [...built.products, ...built.bundles].filter(x=>!findItem(x.id));
+  if (dropped.length) site.push(`لم تعد في الملف: ${dropped.map(x=>x.n).join("، ")}. إن لم تحذفها عمدًا فأعدها إليه`);
   if (latest !== BUILT) site.push("بُنيت الصفحة قبل آخر تعديل في الملف. المتجر يعمل بالجديد، أما محركات البحث ومعاينة الروابط فترى القديم إلى أن يُعاد البناء");
   const el = document.createElement("section");
   el.id = "check"; el.className = "wrap check"; el.setAttribute("aria-labelledby", "checkTitle");
   el.innerHTML = `<h2 id="checkTitle" tabindex="-1">فحص ملف المتجر</h2>
     <p>في المتجر الآن ${countAr(PRODUCTS.length,"product")} و${countAr(BUNDLES.length,"bundle")}. هذه الصفحة لك، ولا يصل إليها الزبون من المتجر.</p>
-    ${list("أصلح هذه السطور في products.txt. وإلى أن تصلحها يبقى ما فيها على حاله السابقة، ولا تظهر باقة فيها منتج محذوف:", errors.map(row)) || `<p class="stock">لا أخطاء في الملف.</p>`}
+    ${unread ? list("المتجر يعمل بآخر نسخة سليمة، لكنه لم يجد شيئًا في products.txt:", ["قد يكون الملف فارغًا، أو تغيّر اسمه أو مكانه، أو انقطع عنك الإنترنت الآن"]) :
+      list("أصلح ما يلي في products.txt. وإلى أن تصلحه يبقى ما فيه على حاله السابقة، ولا تظهر باقة فيها منتج محذوف:", errors.map(tellError)) || `<p class="stock">لا أخطاء في الملف.</p>`}
     <div id="checkNotes"></div>
     <div class="table-wrap"><table><thead><tr><th scope="col">المنتج</th><th scope="col">السعر</th><th scope="col">حاله</th></tr></thead>
     <tbody>${[...PRODUCTS, ...BUNDLES].map(x=>`<tr><td class="num">${x.id}. ${esc(x.n)}${lacks(x) ? `<div class="hint">ينقصه: ${esc(lacks(x))}</div>` : ""}</td><td class="num">${money(x.p)}</td><td>${esc(state(x))}</td></tr>`).join("")}</tbody></table></div>`;
   $("main").prepend(el); el.scrollIntoView(); $("checkTitle").focus({preventScroll:true});
-  const show = more => { $("checkNotes").innerHTML = list("راجع هذه، ولا توقف المتجر:", [...notes.map(row), ...site, ...more]); };
+  const show = more => { $("checkNotes").innerHTML = list("راجع هذه، ولا توقف المتجر:", [...notes.map(tellError), ...site, ...more]); };
   show([]); show(await checkPhotos());
 }
 window.addEventListener("hashchange", ()=>{ if (location.hash === "#check") refreshCatalog().then(showCheck); });
